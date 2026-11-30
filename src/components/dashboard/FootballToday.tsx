@@ -4,12 +4,14 @@ import Link from "next/link";
 import { ArrowUpRight, Goal } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { LeagueDay } from "@/app/api/scores/route";
+import { useMyTeams } from "@/lib/myTeams";
 
 /** Home card: today's games across every league (live first, then English leagues first) with live scores. Hidden on blank days. */
 const TZ = "Europe/London";
 
 export function FootballToday() {
   const [days, setDays] = useState<LeagueDay[] | null>(null);
+  const { has } = useMyTeams();
   useEffect(() => {
     let alive = true;
     const date = new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date());
@@ -29,7 +31,8 @@ export function FootballToday() {
   if (!days?.length) return null;
   const rows = days.flatMap((l) => l.matches.map((m) => ({ ...m, league: l.name })));
   const order = { in: 0, pre: 1, post: 2 } as const;
-  rows.sort((a, b) => order[a.state] - order[b.state]);
+  const mine = (m: (typeof rows)[number]) => (has(m.home.name) || has(m.away.name) ? 0 : 1);
+  rows.sort((a, b) => mine(a) - mine(b) || order[a.state] - order[b.state]);
   const shown = rows.slice(0, 6);
   const live = rows.filter((m) => m.state === "in").length;
 

@@ -1,12 +1,13 @@
 "use client";
 
-import { ChevronDown, ChevronLeft, ChevronRight, ListOrdered, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ListOrdered, Star, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Sheet } from "@/components/ui";
 import type { LeagueDay, Match } from "@/app/api/scores/route";
 import type { Standing } from "@/app/api/standings/route";
 import type { MatchDetail } from "@/app/api/match/route";
 import { LEAGUES, leagueByCode, type League } from "@/lib/leagues";
+import { useMyTeams } from "@/lib/myTeams";
 
 /** Scores & fixtures: every English league + Europe's top leagues and cups. Live scores refresh every 30s. */
 
@@ -47,7 +48,8 @@ export function ScoresView() {
     }
   };
 
-  const codes = useMemo(() => (filter === "all" ? LEAGUES : LEAGUES.filter((l) => l.group === filter || l.code === filter)).map((l) => l.code), [filter]);
+  const { teams, has } = useMyTeams();
+  const codes = useMemo(() => (filter === "all" || filter === "mine" ? LEAGUES : LEAGUES.filter((l) => l.group === filter || l.code === filter)).map((l) => l.code), [filter]);
 
   useEffect(() => {
     let alive = true;
@@ -65,6 +67,13 @@ export function ScoresView() {
     };
   }, [date, codes, today]);
 
+  const shown = useMemo(
+    () =>
+      data === null || filter !== "mine"
+        ? data
+        : data.map((l) => ({ ...l, matches: l.matches.filter((m) => teams.includes(m.home.name) || teams.includes(m.away.name)) })).filter((l) => l.matches.length),
+    [data, filter, teams],
+  );
   const days = Array.from({ length: 11 }, (_, i) => shift(today, i - 3));
   const liveCount = (data ?? []).reduce((n, l) => n + l.matches.filter((m) => m.state === "in").length, 0);
 
@@ -92,6 +101,9 @@ export function ScoresView() {
 
       {/* Filters */}
       <div className="-mx-4 mb-5 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+        <button onClick={() => pick("mine")} className={`flex h-8 shrink-0 items-center gap-1 rounded-full px-3.5 text-[13px] font-semibold ${filter === "mine" ? "bg-accent text-white" : "bg-surface text-muted"}`}>
+          <Star size={12} fill="currentColor" /> My teams
+        </button>
         {(["all", "English", "Europe", "Cups"] as const).map((f) => (
           <button key={f} onClick={() => pick(f)} className={`h-8 shrink-0 rounded-full px-3.5 text-[13px] font-semibold ${filter === f ? "bg-accent text-white" : "bg-surface text-muted"}`}>
             {f === "all" ? "All" : f === "Europe" ? "Top leagues" : f}
@@ -117,11 +129,21 @@ export function ScoresView() {
             <div key={i} className="card h-40 animate-pulse" />
           ))}
         </div>
-      ) : data.length === 0 ? (
-        <p className="card p-8 text-center text-sm text-muted">No matches {date === today ? "today" : "on this day"} in these leagues.</p>
+      ) : !shown?.length ? (
+        <p className="card p-8 text-center text-sm text-muted">
+          {filter === "mine" ? (
+            <>
+              None of your teams play {date === today ? "today" : "on this day"}.
+              <br />
+              <span className="text-xs text-faint">Following: {teams.join(", ") || "nobody yet"} · tap any match, then ☆ a team to follow it.</span>
+            </>
+          ) : (
+            <>No matches {date === today ? "today" : "on this day"} in these leagues.</>
+          )}
+        </p>
       ) : (
         <div className="space-y-3">
-          {data.map((l) => {
+          {shown.map((l) => {
             const open = !closed.includes(l.code);
             const lg = leagueByCode(l.code);
             return (
@@ -141,7 +163,7 @@ export function ScoresView() {
                 {open && (
                   <ul className="border-t border-line">
                     {l.matches.map((m) => (
-                      <MatchRow key={m.id} m={m} onOpen={() => setMatch({ m, league: l.code })} />
+                      <MatchRow key={m.id} m={m} mine={has} onOpen={() => setMatch({ m, league: l.code })} />
                     ))}
                   </ul>
                 )}
@@ -158,21 +180,21 @@ export function ScoresView() {
   );
 }
 
-function MatchRow({ m, onOpen }: { m: Match; onOpen: () => void }) {
+function MatchRow({ m, onOpen, mine }: { m: Match; onOpen: () => void; mine: (n: string) => boolean }) {
   const live = m.state === "in";
   const villa = /aston villa/i.test(m.home.name + m.away.name);
   return (
     <li onClick={onOpen} className={`flex cursor-pointer items-center gap-3 border-b border-line px-4 py-2.5 transition-colors last:border-0 active:bg-surface-2 ${villa ? "bg-[#670E36]/25" : ""}`}>
       <span className={`w-12 shrink-0 text-xs font-bold tabular-nums ${live ? "text-[#30d158]" : "text-faint"}`}>{m.state === "pre" ? hhmm(m.ko) : m.status}</span>
       <div className="min-w-0 flex-1 space-y-1">
-        <Team s={m.home} done={m.state !== "pre"} />
-        <Team s={m.away} done={m.state !== "pre"} />
+        <Team s={m.home} done={m.state !== "pre"} star={mine(m.home.name)} />
+        <Team s={m.away} done={m.state !== "pre"} star={mine(m.away.name)} />
       </div>
     </li>
   );
 }
 
-function Team({ s, done }: { s: Match["home"]; done: boolean }) {
+function Team({ s, done, star }: { s: Match["home"]; done: boolean; star?: boolean }) {
   return (
     <div className="flex items-center gap-2">
       {s.logo ? (
@@ -181,13 +203,16 @@ function Team({ s, done }: { s: Match["home"]; done: boolean }) {
       ) : (
         <span className="size-5 shrink-0 rounded-full bg-surface-2" />
       )}
-      <span className={`min-w-0 flex-1 truncate text-sm ${done && s.winner ? "font-bold" : done ? "text-muted" : ""}`}>{s.short}</span>
+      <span className={`min-w-0 flex-1 truncate text-sm ${done && s.winner ? "font-bold" : done ? "text-muted" : ""}`}>{s.short}
+        {star && <Star size={11} fill="#ffd60a" className="ml-1 inline -translate-y-px text-[#ffd60a]" />}
+      </span>
       {s.score != null && <span className={`text-sm tabular-nums ${s.winner ? "font-extrabold" : "font-semibold text-muted"}`}>{s.score}</span>}
     </div>
   );
 }
 
 function TableSheet({ league, onClose }: { league: League | null; onClose: () => void }) {
+  const { has, toggle } = useMyTeams();
   const [groups, setGroups] = useState<{ name: string | null; rows: Standing[] }[] | null>(null);
   useEffect(() => {
     if (!league) return;
@@ -219,7 +244,7 @@ function TableSheet({ league, onClose }: { league: League | null; onClose: () =>
               </thead>
               <tbody>
                 {g.rows.map((r) => (
-                  <tr key={r.team} className={/aston villa/i.test(r.team) ? "villa-row font-semibold" : ""}>
+                  <tr key={r.team} className={/aston villa/i.test(r.team) ? "villa-row font-semibold" : has(r.team) ? "font-semibold" : ""}>
                     <td className="py-1.5 pl-1 tabular-nums text-muted">{r.rank}</td>
                     <td className="py-1.5">
                       <span className="flex items-center gap-2">
@@ -228,6 +253,9 @@ function TableSheet({ league, onClose }: { league: League | null; onClose: () =>
                           <img src={r.logo} alt="" loading="lazy" className="size-5 object-contain" />
                         )}
                         <span className="truncate">{r.short}</span>
+                        <button onClick={() => toggle(r.team)} aria-label={has(r.team) ? `Unfollow ${r.team}` : `Follow ${r.team}`} className="ml-auto grid size-6 shrink-0 place-items-center">
+                          <Star size={13} className={has(r.team) ? "text-[#ffd60a]" : "text-faint/50"} fill={has(r.team) ? "#ffd60a" : "none"} />
+                        </button>
                       </span>
                     </td>
                     <td className="py-1.5 text-right tabular-nums text-muted">{r.p}</td>
@@ -250,6 +278,7 @@ function TableSheet({ league, onClose }: { league: League | null; onClose: () =>
 const ICON: Record<string, string> = { goal: "⚽", pen: "⚽", own: "⚽", yellow: "🟨", red: "🟥", sub: "🔁" };
 
 function MatchSheet({ sel, onClose }: { sel: { m: Match; league: string } | null; onClose: () => void }) {
+  const { has, toggle } = useMyTeams();
   const [d, setD] = useState<MatchDetail | null>(null);
   const [tab, setTab] = useState<"events" | "stats" | "lineups">("events");
   const [subs, setSubs] = useState(false);
@@ -291,6 +320,9 @@ function MatchSheet({ sel, onClose }: { sel: { m: Match; league: string } | null
                 <span className="size-12 rounded-full bg-surface-2" />
               )}
               <span className="text-sm font-semibold leading-tight">{s.short}</span>
+              <button onClick={() => toggle(s.name)} className={`flex h-6 items-center gap-1 rounded-full px-2 text-[11px] font-semibold ${has(s.name) ? "bg-[#ffd60a]/15 text-[#ffd60a]" : "bg-surface-2 text-muted"}`}>
+                <Star size={10} fill={has(s.name) ? "currentColor" : "none"} /> {has(s.name) ? "Following" : "Follow"}
+              </button>
               <span className="space-y-0.5 text-[11px] leading-tight text-muted">
                 {goals(side).map((g, gi) => (
                   <span key={gi} className="block">

@@ -7,7 +7,7 @@ import { findSection, type Section } from "@/lib/nav";
 const RECENT = "mlh.recent.v1";
 const PINS = "mlh.pins.v1";
 const EVT = "mlh-nav-memory";
-const DEFAULT_PINS = ["/calendar", "/shopping", "/sport", "/weather", "/fuel", "/habits"];
+const DEFAULT_PINS = ["/shopping", "/sport", "/weather", "/fuel", "/habits", "/bins"];
 
 function read(key: string, fallback: string[]): string[] {
   try {

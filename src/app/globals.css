@@ -2109,13 +2109,13 @@ kbd {
   background: var(--neon, linear-gradient(120deg, #00e5ff, #3d7bff, #a855ff));
   box-shadow: 0 0 0 4px var(--bg), 0 0 26px -2px rgb(0 229 255 / 0.75);
   transition: transform 0.15s var(--bounce);
-  animation: orb-breathe 3.2s ease-in-out infinite;
+  animation: rv-orb 3.2s ease-in-out infinite;
 }
 .tabbar-compact .search-orb {
   margin-top: 0;
   transform: scale(0.85);
 }
-@keyframes orb-breathe {
+@keyframes rv-orb {
   50% { box-shadow: 0 0 0 4px var(--bg), 0 0 38px 2px rgb(61 123 255 / 0.85); }
 }
 
@@ -2127,9 +2127,9 @@ html.palette-open {
   background: rgb(0 0 0 / 0.55);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  animation: fade-in 0.15s ease both;
+  animation: rv-fade 0.15s ease both;
 }
-@keyframes fade-in {
+@keyframes rv-fade {
   from { opacity: 0; }
 }
 .palette {
@@ -2314,10 +2314,10 @@ html.palette-open {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 40%, transparent), 0 0 20px -8px var(--tile);
 }
 .pin-toggle {
-  animation: pop-in 0.2s var(--bounce) both;
+  animation: rv-pop 0.2s var(--bounce) both;
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.5);
 }
-@keyframes pop-in {
+@keyframes rv-pop {
   from { transform: scale(0); }
 }
 .showcase-banner {
@@ -2368,9 +2368,9 @@ html.palette-open {
     radial-gradient(35% 30% at 80% 75%, rgb(124 108 255 / 0.35), transparent 70%);
   filter: blur(40px);
   transition: background 0.8s ease;
-  animation: drift 14s ease-in-out infinite alternate;
+  animation: rv-drift 14s ease-in-out infinite alternate;
 }
-@keyframes drift {
+@keyframes rv-drift {
   to { transform: translate(4%, -3%) rotate(6deg) scale(1.08); }
 }
 .showcase-grid {
@@ -2387,12 +2387,12 @@ html.palette-open {
 }
 .story-fill {
   width: 0;
-  animation-name: story;
+  animation-name: rv-story;
   animation-timing-function: linear;
   animation-fill-mode: forwards;
   box-shadow: 0 0 8px #fff;
 }
-@keyframes story {
+@keyframes rv-story {
   to { width: 100%; }
 }
 .sc-in {
@@ -2427,9 +2427,9 @@ html.palette-open {
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 0 30px rgb(0 229 255 / 0.45));
-  animation: sc-in 0.6s 0.1s both, shine 3s 0.6s linear infinite;
+  animation: sc-in 0.6s 0.1s both, rv-shine 3s 0.6s linear infinite;
 }
-@keyframes shine {
+@keyframes rv-shine {
   from { background-position: 100% 0; }
   to { background-position: -150% 0; }
 }
@@ -2460,9 +2460,9 @@ html.palette-open {
   margin-left: 2px;
   vertical-align: -0.15em;
   background: #000;
-  animation: blink 0.8s steps(1) infinite;
+  animation: rv-blink 0.8s steps(1) infinite;
 }
-@keyframes blink {
+@keyframes rv-blink {
   50% { opacity: 0; }
 }
 .sc-cta {
@@ -2485,4 +2485,12 @@ html.palette-open {
   .page-enter {
     animation-duration: 0.01s;
   }
+}
+
+.palette input:focus,
+.palette input:focus-visible,
+.search-pill input:focus,
+.search-pill input:focus-visible {
+  outline: none;
+  box-shadow: none;
 }

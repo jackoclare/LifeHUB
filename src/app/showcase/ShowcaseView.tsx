@@ -234,7 +234,7 @@ function RightNow() {
 }
 
 function Wall() {
-  const items = hubs.flatMap((h) => hubSections(h.id)).filter((s) => s.href !== "/");
+  const items = hubs.flatMap((h) => hubSections(h.id));
   return (
     <>
       <Kicker>Everything in one place</Kicker>
@@ -346,12 +346,20 @@ function Stats() {
   const weekAgo = Date.now() - 7 * 864e5;
   const km = (prefs.activities ?? []).filter((a) => new Date(a.start).getTime() > weekAgo).reduce((t, a) => t + a.km, 0);
   const best = Math.max(0, ...(prefs.habits ?? []).map(streak));
-  const tiles = [
+  // My own numbers first; anything still at zero is swapped for a fact about the app
+  const mine = [
     { label: "best habit streak", value: best, suffix: " days", color: "#ff9f0a" },
-    { label: "quiz streak", value: prefs.quiz?.streak ?? 0, suffix: "", color: "#b15cff" },
-    { label: "walked & run this week", value: Math.round(km * 10) / 10, suffix: " km", color: "#00f5a0" },
+    { label: "quiz streak", value: prefs.quiz?.streak ?? 0, suffix: " days", color: "#b15cff" },
+    { label: "walked & run this week", value: Math.round(km), suffix: " km", color: "#00f5a0" },
     { label: "birthdays remembered", value: prefs.birthdays?.length ?? 0, suffix: "", color: "#2f9bff" },
+  ].filter((t) => t.value > 0);
+  const facts = [
+    { label: "features in one app", value: sections.filter((x) => x.group !== "App").length, suffix: "", color: "#00e5ff" },
+    { label: "alert checks every day", value: 96, suffix: "", color: "#ff9f0a" },
+    { label: "things the AI can do for me", value: 13, suffix: "", color: "#b15cff" },
+    { label: "monthly running cost", value: 0, suffix: "", color: "#00f5a0", text: "£0" },
   ];
+  const tiles = [...mine, ...facts].slice(0, 4);
   return (
     <>
       <Kicker>Keeping score</Kicker>
@@ -369,12 +377,12 @@ function Stats() {
   );
 }
 
-function StatTile({ label, value, suffix, color, n }: { label: string; value: number; suffix: string; color: string; n: number }) {
+function StatTile({ label, value, suffix, color, n, text }: { label: string; value: number; suffix: string; color: string; n: number; text?: string }) {
   const v = useCountUp(Math.round(value), 1300 + n * 150);
   return (
     <div className="sc-in sc-glass rounded-3xl p-4 text-left" style={{ animationDelay: `${0.25 + n * 0.1}s`, boxShadow: `inset 0 0 0 1px ${color}55, 0 0 40px -18px ${color}` }}>
       <p className="font-display text-4xl font-extrabold tabular-nums" style={{ color }}>
-        {v}
+        {text ?? v}
         <span className="text-lg font-bold">{suffix}</span>
       </p>
       <p className="mt-1 text-xs font-medium text-white/60">{label}</p>

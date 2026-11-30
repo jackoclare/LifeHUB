@@ -158,7 +158,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 function Sidebar({ pathname }: { pathname: string }) {
   const current = findSection("/" + (pathname.split("/")[1] ?? ""));
   const activeHub = current?.group;
-  const { pins } = useNavMemory();
+  const { pins: allPins } = useNavMemory();
+  const pins = allPins.filter((p) => p.group !== "Today");
   const [openHubs, setOpenHubs] = useState<Hub[]>([]);
   useEffect(() => {
     if (activeHub) setOpenHubs((o) => (o.includes(activeHub) ? o : [...o, activeHub]));

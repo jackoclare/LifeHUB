@@ -2494,3 +2494,29 @@ html.palette-open {
   outline: none;
   box-shadow: none;
 }
+
+/* ---------- Home: Football news (30 Nov) ---------- */
+.fb-tab-on {
+  color: #fff;
+  background: color-mix(in srgb, var(--c-sport) 28%, transparent);
+  box-shadow: inset 0 0 0 1px var(--c-sport), 0 0 18px -6px var(--c-sport);
+}
+.fb-lead {
+  background: #0b0b0e;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 20px 50px -28px var(--c-sport);
+  transition: transform 0.2s var(--bounce), box-shadow 0.25s ease;
+}
+.fb-lead:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sport) 60%, transparent), 0 24px 60px -24px var(--c-sport);
+}
+.fb-shade {
+  background: linear-gradient(180deg, transparent 25%, rgb(0 0 0 / 0.55) 55%, rgb(0 0 0 / 0.92));
+}
+.fb-item {
+  transition: transform 0.18s var(--bounce), box-shadow 0.25s ease;
+}
+.fb-item:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sport) 45%, transparent), 0 14px 30px -18px var(--c-sport);
+}

@@ -21,10 +21,12 @@ export function SiriButton() {
 export function SiriSetup({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [url, setUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [locked, setLocked] = useState(false);
   useEffect(() => {
     if (!open || url) return;
     (async () => {
       const sb = createClient();
+      if (!(await sb.auth.getUser()).data.user) return setLocked(true);
       let { data } = await sb.from("health_tokens").select("token").maybeSingle();
       if (!data) data = (await sb.from("health_tokens").insert({}).select("token").single()).data;
       if (data?.token) setUrl(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/siri?token=${data.token}`);
@@ -40,7 +42,7 @@ export function SiriSetup({ open, onClose }: { open: boolean; onClose: () => voi
 
         <div className="rounded-2xl bg-surface-2 p-3">
           <p className="mb-1 text-xs font-semibold text-muted">Your private Siri link (keep it to yourself)</p>
-          <p className="break-all font-mono text-xs">{url ?? "Creating…"}</p>
+          <p className="break-all font-mono text-xs">{url ?? (locked ? "Unlock LifeHub with your PIN first, then open this again." : "Creating…")}</p>
           <button
             className="btn btn-primary mt-2 w-full"
             disabled={!url}

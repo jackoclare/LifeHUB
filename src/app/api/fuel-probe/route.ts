@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 /**
  * Diagnostic: which UK fuel price feeds can this server reach, how fresh are they and how many garages?
  * GET /api/fuel-probe            → Fuel Finder reachability (no credentials sent)
- * GET /api/fuel-probe?feeds=1    → every known retailer feed (CMA open-data scheme), with two User-Agents
+ * GET /api/fuel-probe?feeds=1    → every known retailer feed (CMA open-data scheme), fetched openly as LifeHub
  */
 const FEEDS: Record<string, string> = {
   Asda: "https://storelocator.asda.com/fuel_prices_data.json",
@@ -24,7 +24,6 @@ const FEEDS: Record<string, string> = {
   Karan: "https://api2.krlmedia.com/integration/live_price/krl",
   Shell: "https://www.shell.co.uk/fuel-prices-data.html",
 };
-const BROWSER = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 
 async function probe(url: string, ua: string) {
   try {
@@ -51,8 +50,7 @@ export async function GET(req: Request) {
     const out: Record<string, unknown> = {};
     await Promise.all(
       Object.entries(FEEDS).map(async ([name, url]) => {
-        const plain = await probe(url, "MyLifeHub/1.0 (personal fuel price viewer)");
-        out[name] = "status" in plain && plain.status === 200 && plain.stations ? { ...plain, ua: "app" } : { app: plain, browser: { ...(await probe(url, BROWSER)) } };
+        out[name] = await probe(url, "MyLifeHub/1.0 (personal fuel price viewer)");
       }),
     );
     return NextResponse.json(out);

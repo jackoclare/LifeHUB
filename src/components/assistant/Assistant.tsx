@@ -389,7 +389,7 @@ export function Assistant() {
         aria-label="Open assistant"
         className="assistant-fab fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-40 grid size-14 place-items-center rounded-full text-white lg:bottom-8 lg:right-8"
       >
-        <Mascot mood={vibe.mood} size={46} title="Ask LifeHub" />
+        <Mascot mood={vibe.mood} size={56} title="Ask LifeHub" />
         {heads.length > 0 && <span className="absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full bg-[#ff453a] px-1 text-[11px] font-bold text-white ring-2 ring-bg">{heads.length}</span>}
       </button>
       {bubble && !open && (

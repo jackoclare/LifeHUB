@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Sheet } from "@/components/ui";
 import type { LeagueDay, Match } from "@/app/api/scores/route";
 import type { Standing } from "@/app/api/standings/route";
+import type { MatchDetail } from "@/app/api/match/route";
 import { LEAGUES, leagueByCode, type League } from "@/lib/leagues";
 
 /** Scores & fixtures: every English league + Europe's top leagues and cups. Live scores refresh every 30s. */
@@ -27,6 +28,7 @@ export function ScoresView() {
   const [data, setData] = useState<LeagueDay[] | null>(null);
   const [closed, setClosed] = useState<string[]>([]);
   const [table, setTable] = useState<League | null>(null);
+  const [match, setMatch] = useState<{ m: Match; league: string } | null>(null);
 
   useEffect(() => {
     try {
@@ -139,7 +141,7 @@ export function ScoresView() {
                 {open && (
                   <ul className="border-t border-line">
                     {l.matches.map((m) => (
-                      <MatchRow key={m.id} m={m} />
+                      <MatchRow key={m.id} m={m} onOpen={() => setMatch({ m, league: l.code })} />
                     ))}
                   </ul>
                 )}
@@ -151,15 +153,16 @@ export function ScoresView() {
 
       <p className="mt-4 text-center text-[11px] text-faint">Scores from ESPN · times are UK time</p>
       <TableSheet league={table} onClose={() => setTable(null)} />
+      <MatchSheet sel={match} onClose={() => setMatch(null)} />
     </div>
   );
 }
 
-function MatchRow({ m }: { m: Match }) {
+function MatchRow({ m, onOpen }: { m: Match; onOpen: () => void }) {
   const live = m.state === "in";
   const villa = /aston villa/i.test(m.home.name + m.away.name);
   return (
-    <li className={`flex items-center gap-3 border-b border-line px-4 py-2.5 last:border-0 ${villa ? "bg-[#670E36]/25" : ""}`}>
+    <li onClick={onOpen} className={`flex cursor-pointer items-center gap-3 border-b border-line px-4 py-2.5 transition-colors last:border-0 active:bg-surface-2 ${villa ? "bg-[#670E36]/25" : ""}`}>
       <span className={`w-12 shrink-0 text-xs font-bold tabular-nums ${live ? "text-[#30d158]" : "text-faint"}`}>{m.state === "pre" ? hhmm(m.ko) : m.status}</span>
       <div className="min-w-0 flex-1 space-y-1">
         <Team s={m.home} done={m.state !== "pre"} />
@@ -240,6 +243,169 @@ function TableSheet({ league, onClose }: { league: League | null; onClose: () =>
       <button onClick={onClose} className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-full bg-surface-2 py-2.5 text-sm font-semibold">
         <X size={14} /> Close
       </button>
+    </Sheet>
+  );
+}
+
+const ICON: Record<string, string> = { goal: "⚽", pen: "⚽", own: "⚽", yellow: "🟨", red: "🟥", sub: "🔁" };
+
+function MatchSheet({ sel, onClose }: { sel: { m: Match; league: string } | null; onClose: () => void }) {
+  const [d, setD] = useState<MatchDetail | null>(null);
+  const [tab, setTab] = useState<"events" | "stats" | "lineups">("events");
+  const [subs, setSubs] = useState(false);
+  useEffect(() => {
+    if (!sel) return;
+    let alive = true;
+    setD(null);
+    setTab("events");
+    const load = () =>
+      fetch(`/api/match?id=${sel.m.id}&league=${sel.league}`)
+        .then((r) => r.json())
+        .then((j) => alive && setD(j.error ? { events: [], stats: [], lineups: [], venue: null, attendance: null, referee: null } : j))
+        .catch(() => {});
+    load();
+    const t = sel.m.state === "in" ? setInterval(load, 30_000) : undefined;
+    return () => {
+      alive = false;
+      if (t) clearInterval(t);
+    };
+  }, [sel]);
+  if (!sel) return <Sheet open={false} title="" onClose={onClose}>{null}</Sheet>;
+  const { m } = sel;
+  const lg = leagueByCode(sel.league);
+  const events = (d?.events ?? []).filter((e) => subs || e.kind !== "sub");
+  const status = m.state === "pre" ? new Date(m.ko).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: TZ }) : m.status;
+  const goals = (side: "home" | "away") => (d?.events ?? []).filter((e) => e.side === side && (e.kind === "goal" || e.kind === "pen" || e.kind === "own"));
+
+  return (
+    <Sheet open title={lg?.name ?? "Match"} onClose={onClose}>
+      <div className="mb-4 grid grid-cols-[1fr_auto_1fr] items-start gap-3 text-center">
+        {(["home", "away"] as const).map((side, i) => {
+          const s = m[side];
+          const block = (
+            <div key={side} className="flex flex-col items-center gap-1.5">
+              {s.logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={s.logo} alt="" className="size-12 object-contain" />
+              ) : (
+                <span className="size-12 rounded-full bg-surface-2" />
+              )}
+              <span className="text-sm font-semibold leading-tight">{s.short}</span>
+              <span className="space-y-0.5 text-[11px] leading-tight text-muted">
+                {goals(side).map((g, gi) => (
+                  <span key={gi} className="block">
+                    {g.text.split(" ").slice(-1)[0]} {g.minute}
+                    {g.kind === "pen" ? " (p)" : g.kind === "own" ? " (og)" : ""}
+                  </span>
+                ))}
+              </span>
+            </div>
+          );
+          return i === 0 ? (
+            [
+              block,
+              <div key="mid" className="pt-2">
+                <p className="text-3xl font-extrabold tabular-nums">{m.state === "pre" ? "v" : `${m.home.score ?? 0} – ${m.away.score ?? 0}`}</p>
+                <p className={`mt-1 text-xs font-bold ${m.state === "in" ? "text-[#30d158]" : "text-faint"}`}>{status}</p>
+              </div>,
+            ]
+          ) : (
+            block
+          );
+        })}
+      </div>
+
+      <div className="mb-3 flex gap-1.5 rounded-full bg-surface-2 p-1">
+        {(["events", "stats", "lineups"] as const).map((t) => (
+          <button key={t} onClick={() => setTab(t)} className={`h-8 flex-1 rounded-full text-[13px] font-semibold ${tab === t ? "bg-ink text-bg" : "text-muted"}`}>
+            {t === "events" ? "Timeline" : t === "stats" ? "Stats" : "Line-ups"}
+          </button>
+        ))}
+      </div>
+
+      {!d ? (
+        <p className="py-8 text-center text-sm text-muted">Loading…</p>
+      ) : tab === "events" ? (
+        <>
+          {d.events.some((e) => e.kind === "sub") && (
+            <label className="mb-2 flex items-center justify-end gap-2 text-xs text-muted">
+              <input type="checkbox" checked={subs} onChange={(e) => setSubs(e.target.checked)} /> Show subs
+            </label>
+          )}
+          {!events.length ? (
+            <p className="py-6 text-center text-sm text-muted">{m.state === "pre" ? "Not kicked off yet." : "Nothing major yet."}</p>
+          ) : (
+            <ul className="space-y-1">
+              {events.map((e, i) => (
+                <li key={i} className={`flex items-center gap-2 rounded-xl px-2 py-1.5 text-sm ${e.side === "away" ? "flex-row-reverse text-right" : ""}`}>
+                  <span className="w-10 shrink-0 text-xs font-bold tabular-nums text-faint">{e.minute}</span>
+                  <span className="shrink-0">{ICON[e.kind]}</span>
+                  <span className={`min-w-0 flex-1 truncate ${e.kind === "sub" ? "text-muted" : "font-medium"}`}>
+                    {e.text}
+                    {e.kind === "pen" ? " (pen)" : e.kind === "own" ? " (og)" : ""}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      ) : tab === "stats" ? (
+        !d.stats.length ? (
+          <p className="py-6 text-center text-sm text-muted">No stats yet.</p>
+        ) : (
+          <ul className="space-y-3">
+            {d.stats.map((s) => {
+              const h = parseFloat(s.home) || 0;
+              const a = parseFloat(s.away) || 0;
+              const pct = h + a ? (h / (h + a)) * 100 : 50;
+              return (
+                <li key={s.label}>
+                  <div className="mb-1 flex text-sm">
+                    <span className="w-12 font-semibold tabular-nums">{s.home}</span>
+                    <span className="flex-1 text-center text-xs text-muted">{s.label}</span>
+                    <span className="w-12 text-right font-semibold tabular-nums">{s.away}</span>
+                  </div>
+                  <div className="flex h-1.5 gap-1">
+                    <span className="rounded-full bg-accent" style={{ width: `${pct}%` }} />
+                    <span className="flex-1 rounded-full bg-surface-2" />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )
+      ) : !d.lineups.length ? (
+        <p className="py-6 text-center text-sm text-muted">Line-ups usually appear about an hour before kick-off.</p>
+      ) : (
+        <div className="grid grid-cols-2 gap-3">
+          {(["home", "away"] as const).map((side) => {
+            const lu = d.lineups.find((x) => x.side === side);
+            return (
+              <div key={side} className="min-w-0">
+                <p className="mb-1 text-xs font-bold text-faint">
+                  {m[side].short}
+                  {lu?.formation ? ` · ${lu.formation}` : ""}
+                </p>
+                <ul className="space-y-0.5 text-[13px]">
+                  {(lu?.starters ?? []).map((p) => (
+                    <li key={p.name} className="flex gap-1.5 truncate">
+                      <span className="w-5 shrink-0 text-right tabular-nums text-faint">{p.num}</span>
+                      <span className="truncate">{p.name}</span>
+                    </li>
+                  ))}
+                </ul>
+                {!!lu?.subs.length && <p className="mt-2 text-[11px] leading-snug text-muted">Subs: {lu.subs.join(", ")}</p>}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {d && (d.venue || d.attendance || d.referee) && (
+        <p className="mt-4 text-center text-[11px] text-faint">
+          {[d.venue, d.attendance ? `${d.attendance.toLocaleString("en-GB")} crowd` : null, d.referee ? `Ref: ${d.referee}` : null].filter(Boolean).join(" · ")}
+        </p>
+      )}
     </Sheet>
   );
 }

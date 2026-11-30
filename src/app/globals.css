@@ -3007,3 +3007,10 @@ html[data-theme="dark"] .side-icon,
 html[data-theme="dark"] .icon-tile {
   box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.12) !important;
 }
+
+/* ---------- Assistant button: sparkle disc (stick man removed 30 Nov) ---------- */
+html .assistant-fab,
+html[data-theme="dark"] .assistant-fab {
+  background: transparent !important;
+  box-shadow: 0 8px 22px -8px rgb(0 0 0 / 0.8) !important;
+}

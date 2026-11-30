@@ -27,6 +27,7 @@ import { FILTER_CARDS, HOME_FILTERS, HomeHero, QuickActions, useSpotlight, type 
 import { PillTabs } from "@/components/kit";
 import { FootballNews } from "./FootballNews";
 import { VillaHub } from "./VillaHub";
+import { FootballToday } from "./FootballToday";
 import { PhoneSetup } from "./PhoneSetup";
 import { RecapBanner } from "./RecapBanner";
 
@@ -63,6 +64,7 @@ export function Dashboard() {
       {!editing && <PhoneSetup />}
       {!editing && <RecapBanner />}
       {!editing && <VillaHub />}
+      {!editing && <FootballToday />}
       {!editing && <FootballNews />}
       {!editing && (
         <div className="sticky top-0 z-20 -mx-4 mb-4 bg-bg/80 px-4 py-2 backdrop-blur-xl sm:static sm:mx-0 sm:bg-transparent sm:px-0 sm:backdrop-blur-none">

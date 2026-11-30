@@ -14,11 +14,13 @@ export function MatchPreview({ game, table, form }: { game: VillaGame; table: Ta
   const key = `villa.pred.${game.id}`;
   const [pred, setPred] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
   const [lineups, setLineups] = useState<Lineup[] | null>(null);
 
   useEffect(() => {
     try {
-      setPred(localStorage.getItem(key));
+      const v = localStorage.getItem(key);
+      setPred(v && !v.startsWith("Couldn't") ? v : null);
     } catch {
       /* ignore */
     }
@@ -48,6 +50,7 @@ export function MatchPreview({ game, table, form }: { game: VillaGame; table: Ta
 
   const predict = async () => {
     setBusy(true);
+    setErr(null);
     const formTxt = [...form].reverse().map((g) => `${g.res} ${g.us}-${g.them} ${g.home ? "v" : "at"} ${g.opp}`).join(", ");
     const prompt = `Predict the score of Aston Villa ${game.home ? "v" : "at"} ${game.opp} (${game.home ? "at Villa Park" : "away"}). ${villa ? `Villa are ${ord(villa.rank)} on ${villa.pts} pts (GD ${villa.gd}).` : ""} ${opp ? `${opp.short} are ${ord(opp.rank)} on ${opp.pts} pts (GD ${opp.gd}).` : ""} Villa's last results: ${formTxt || "unknown"}.
 Answer with exactly two lines and nothing else:
@@ -64,7 +67,7 @@ Don't add anything to my calendar or lists.`;
       } catch {
         /* ignore */
       }
-    } else setPred(`Couldn't predict: ${r.error ?? "try again"}`);
+    } else setErr(r.error ?? "Couldn't predict right now — try again.");
   };
 
   const [score, why] = (pred ?? "").split("\n");
@@ -87,9 +90,12 @@ Don't add anything to my calendar or lists.`;
             </button>
           </>
         ) : (
+          <>
+          {err && <p className="mt-1.5 text-xs text-muted">{err}</p>}
           <button onClick={predict} disabled={busy} className="mt-2 inline-flex h-9 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-bold text-white active:scale-95">
             <Sparkles size={14} /> {busy ? "Thinking…" : "Predict the score"}
           </button>
+          </>
         )}
       </div>
 

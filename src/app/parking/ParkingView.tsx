@@ -99,7 +99,7 @@ export function ParkingView() {
   const pct = total ? Math.max(0, Math.min(1, left / total)) : 1;
   const over = parking.expires != null && left <= 0;
   const soon = !over && parking.expires != null && left <= 10 * 60e3;
-  const colour = over ? "#ff4545" : soon ? "#ffb020" : "#00e5ff";
+  const colour = over ? "#ff4545" : soon ? "#ffb020" : "#64d2ff";
   const h = Math.floor(Math.abs(left) / 3600e3);
   const m = Math.floor((Math.abs(left) % 3600e3) / 60e3);
   const s = Math.floor((Math.abs(left) % 60e3) / 1000);
@@ -129,7 +129,7 @@ export function ParkingView() {
                 </>
               ) : (
                 <>
-                  <CircleParking size={40} className="mx-auto text-[#00e5ff]" />
+                  <CircleParking size={40} className="mx-auto text-[#64d2ff]" />
                   <p className="mt-1 text-xs text-muted">parked {hhmm(parking.started)}</p>
                 </>
               )}
@@ -151,7 +151,7 @@ export function ParkingView() {
 
       <section className="card p-4">
         <p className="flex items-center gap-2 font-semibold">
-          <MapPin size={17} className="text-[#00e5ff]" /> Where you parked
+          <MapPin size={17} className="text-[#64d2ff]" /> Where you parked
         </p>
         {parking.lat != null ? (
           <>

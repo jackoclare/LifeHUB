@@ -117,7 +117,7 @@ export function BirthdaysView() {
                   </p>
                 </div>
                 {b.gift && (
-                  <button aria-label="Add gift to wish list" disabled={wished.has(b.id)} className="grid size-10 place-items-center rounded-full text-muted hover:text-[#ffb020] disabled:text-[#00f5a0]" onClick={() => toWishList(b)}>
+                  <button aria-label="Add gift to wish list" disabled={wished.has(b.id)} className="grid size-10 place-items-center rounded-full text-muted hover:text-[#ffb020] disabled:text-[#30d158]" onClick={() => toWishList(b)}>
                     <Gift size={17} />
                   </button>
                 )}

@@ -141,7 +141,7 @@ function ParcelRow({ p, onDone, onDelete }: { p: Parcel; onDone: () => void; onD
       <a href={c.url(p.number)} target="_blank" rel="noopener noreferrer" aria-label="Track" className="grid size-10 place-items-center rounded-full text-muted hover:text-ink">
         <ExternalLink size={17} />
       </a>
-      <button onClick={onDone} aria-label={p.delivered ? "Not delivered yet" : "Mark delivered"} className="grid size-10 place-items-center rounded-full text-muted hover:text-[#00f5a0]">
+      <button onClick={onDone} aria-label={p.delivered ? "Not delivered yet" : "Mark delivered"} className="grid size-10 place-items-center rounded-full text-muted hover:text-[#30d158]">
         {p.delivered ? <Undo2 size={17} /> : <Check size={18} />}
       </button>
       <button onClick={onDelete} aria-label="Remove" className="grid size-10 place-items-center rounded-full text-faint hover:text-[#ff6b61]">

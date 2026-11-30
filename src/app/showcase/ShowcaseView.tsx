@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Pause, Play, RotateCcw, Sparkles, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Mascot } from "@/components/Mascot";
+import { Logo } from "@/components/AppShell";
 import { NextMatch } from "@/components/sport/SportWidgets";
 import { useTeams } from "@/lib/football";
 import { hubSections, hubs, sections } from "@/lib/nav";
@@ -28,13 +29,13 @@ export function ShowcaseView() {
   const startX = useRef<number | null>(null);
 
   const slides: Slide[] = [
-    { id: "intro", secs: 5, color: "#00e5ff", render: () => <Intro /> },
-    { id: "now", secs: 6, color: "#2f9bff", render: () => <RightNow /> },
-    { id: "wall", secs: 6, color: "#7c6cff", render: () => <Wall /> },
-    { id: "ai", secs: 8, color: "#00e5ff", render: () => <AssistantDemo /> },
-    { id: "teams", secs: 6, color: "#b15cff", render: () => <Teams /> },
-    { id: "stats", secs: 6, color: "#00f5a0", render: () => <Stats /> },
-    { id: "outro", secs: 30, color: "#00e5ff", render: () => <Outro onReplay={() => { setDone(false); setI(0); }} /> },
+    { id: "intro", secs: 5, color: "#0a84ff", render: () => <Intro /> },
+    { id: "now", secs: 6, color: "#0a84ff", render: () => <RightNow /> },
+    { id: "wall", secs: 6, color: "#5e5ce6", render: () => <Wall /> },
+    { id: "ai", secs: 8, color: "#64d2ff", render: () => <AssistantDemo /> },
+    { id: "teams", secs: 6, color: "#bf5af2", render: () => <Teams /> },
+    { id: "stats", secs: 6, color: "#30d158", render: () => <Stats /> },
+    { id: "outro", secs: 30, color: "#0a84ff", render: () => <Outro onReplay={() => { setDone(false); setI(0); }} /> },
   ];
   const last = slides.length - 1;
 
@@ -127,9 +128,7 @@ export function ShowcaseView() {
         </div>
         <div className="mt-3 flex items-center justify-between">
           <span className="flex items-center gap-2 text-sm font-bold">
-            <span className="grid size-7 place-items-center rounded-lg text-xs font-extrabold text-white" style={{ background: "linear-gradient(160deg, #0a84ff, #5e5ce6)" }}>
-              L
-            </span>
+            <Logo size={28} />
             LifeHub
           </span>
           <span className="flex gap-2">
@@ -292,13 +291,13 @@ function AssistantDemo() {
       <div className="mt-8 w-full max-w-md space-y-3 text-left">
         {DEMO.slice(0, Math.min(step + 1, DEMO.length)).map((d, n) => (
           <div key={n} className="space-y-2">
-            <p className="sc-bubble ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md px-4 py-2.5 text-[0.95rem] font-medium text-black">
+            <p className="sc-bubble ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md px-4 py-2.5 text-[0.95rem] font-medium text-white">
               {n === step ? typed : d.say}
               {n === step && <span className="caret" />}
             </p>
             {n < step && (
               <p className="sc-receipt flex w-fit items-center gap-2 rounded-2xl rounded-bl-md px-3.5 py-2 text-sm font-semibold">
-                <Check size={15} className="text-[#00f5a0]" /> {d.did}
+                <Check size={15} className="text-[#30d158]" /> {d.did}
               </p>
             )}
           </div>
@@ -349,15 +348,15 @@ function Stats() {
   // My own numbers first; anything still at zero is swapped for a fact about the app
   const mine = [
     { label: "best habit streak", value: best, suffix: " days", color: "#ff9f0a" },
-    { label: "quiz streak", value: prefs.quiz?.streak ?? 0, suffix: " days", color: "#b15cff" },
-    { label: "walked & run this week", value: Math.round(km), suffix: " km", color: "#00f5a0" },
-    { label: "birthdays remembered", value: prefs.birthdays?.length ?? 0, suffix: "", color: "#2f9bff" },
+    { label: "quiz streak", value: prefs.quiz?.streak ?? 0, suffix: " days", color: "#bf5af2" },
+    { label: "walked & run this week", value: Math.round(km), suffix: " km", color: "#30d158" },
+    { label: "birthdays remembered", value: prefs.birthdays?.length ?? 0, suffix: "", color: "#0a84ff" },
   ].filter((t) => t.value > 0);
   const facts = [
-    { label: "features in one app", value: sections.filter((x) => x.group !== "App").length, suffix: "", color: "#00e5ff" },
+    { label: "features in one app", value: sections.filter((x) => x.group !== "App").length, suffix: "", color: "#64d2ff" },
     { label: "alert checks every day", value: 96, suffix: "", color: "#ff9f0a" },
-    { label: "things the AI can do for me", value: 13, suffix: "", color: "#b15cff" },
-    { label: "monthly running cost", value: 0, suffix: "", color: "#00f5a0", text: "£0" },
+    { label: "things the AI can do for me", value: 13, suffix: "", color: "#bf5af2" },
+    { label: "monthly running cost", value: 0, suffix: "", color: "#30d158", text: "£0" },
   ];
   const tiles = [...mine, ...facts].slice(0, 4);
   return (
@@ -380,7 +379,7 @@ function Stats() {
 function StatTile({ label, value, suffix, color, n, text }: { label: string; value: number; suffix: string; color: string; n: number; text?: string }) {
   const v = useCountUp(Math.round(value), 1300 + n * 150);
   return (
-    <div className="sc-in sc-glass rounded-3xl p-4 text-left" style={{ animationDelay: `${0.25 + n * 0.1}s`, boxShadow: `inset 0 0 0 1px ${color}55, 0 0 40px -18px ${color}` }}>
+    <div className="sc-in sc-glass rounded-3xl p-4 text-left" style={{ animationDelay: `${0.25 + n * 0.1}s` }}>
       <p className="font-display text-4xl font-extrabold tabular-nums" style={{ color }}>
         {text ?? v}
         <span className="text-lg font-bold">{suffix}</span>
@@ -402,7 +401,7 @@ function Outro({ onReplay }: { onReplay: () => void }) {
       </Title>
       <p className="sc-in sc-d2 mt-4 max-w-sm text-white/60">Calendar, money, car, sport, health and an AI that runs it all. Have a go.</p>
       <div className="sc-in sc-d3 mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/menu" className="sc-cta flex h-12 items-center gap-2 rounded-full px-6 font-bold text-black">
+        <Link href="/menu" className="sc-cta flex h-12 items-center gap-2 rounded-full px-6 font-bold text-white">
           <Sparkles size={17} /> Have a look round <ArrowRight size={17} />
         </Link>
         <button onClick={onReplay} className="flex h-12 items-center gap-2 rounded-full bg-white/10 px-5 font-semibold backdrop-blur">

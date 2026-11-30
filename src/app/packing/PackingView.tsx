@@ -48,7 +48,7 @@ export function PackingView() {
     <div className="space-y-5">
       <section className="card space-y-3 p-4">
         <p className="flex items-center gap-2 font-semibold">
-          <Sparkles size={17} className="text-[#00e5ff]" /> New packing list
+          <Sparkles size={17} className="text-[#64d2ff]" /> New packing list
         </p>
         <div className="grid gap-2 sm:grid-cols-[1.4fr_1fr_0.7fr]">
           <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Where? e.g. Málaga" className={inputClass} aria-label="Destination" />
@@ -88,12 +88,12 @@ export function PackingView() {
                 </span>
               </span>
               <span className="h-1.5 w-20 overflow-hidden rounded-full bg-white/10">
-                <span className="block h-full rounded-full bg-[#00f5a0] shadow-[0_0_8px_#00f5a0] transition-all" style={{ width: `${(done / Math.max(1, l.items.length)) * 100}%` }} />
+                <span className="block h-full rounded-full bg-[#30d158] shadow-[0_0_8px_#30d158] transition-all" style={{ width: `${(done / Math.max(1, l.items.length)) * 100}%` }} />
               </span>
             </button>
             {isOpen && (
               <div className="border-t border-line p-4 pt-3">
-                {l.weather && <p className="mb-3 rounded-2xl bg-[#00e5ff]/8 px-3 py-2 text-sm text-[#bdf6ff]">🌤️ {l.weather}</p>}
+                {l.weather && <p className="mb-3 rounded-2xl bg-[#64d2ff]/8 px-3 py-2 text-sm text-[#bdf6ff]">🌤️ {l.weather}</p>}
                 {sections.map((sec) => (
                   <div key={sec} className="mb-3">
                     <SectionHeader title={sec} />
@@ -110,7 +110,7 @@ export function PackingView() {
                                 if (items.every((x) => x.done)) celebrate(e.currentTarget, 60);
                               }}
                             >
-                              <span className={`grid size-6 shrink-0 place-items-center rounded-lg ${i.done ? "bg-[#00f5a0] text-black" : "ring-1 ring-white/20"}`}>{i.done && <Check size={15} strokeWidth={3} />}</span>
+                              <span className={`grid size-6 shrink-0 place-items-center rounded-lg ${i.done ? "bg-[#30d158] text-black" : "ring-1 ring-white/20"}`}>{i.done && <Check size={15} strokeWidth={3} />}</span>
                               <span className={i.done ? "text-faint line-through" : ""}>{i.text}</span>
                             </button>
                           </li>

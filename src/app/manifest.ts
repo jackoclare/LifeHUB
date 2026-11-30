@@ -9,12 +9,12 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#0c0d10",
-    theme_color: "#0c0d10",
+    background_color: "#1c1c1e",
+    theme_color: "#1c1c1e",
     icons: [
-      { src: "/icons/icon-192.png?v=lh", sizes: "192x192", type: "image/png" },
-      { src: "/icons/icon-512.png?v=lh", sizes: "512x512", type: "image/png" },
-      { src: "/icons/icon-maskable-512.png?v=lh", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/icons/icon-192.png?v=grid", sizes: "192x192", type: "image/png" },
+      { src: "/icons/icon-512.png?v=grid", sizes: "512x512", type: "image/png" },
+      { src: "/icons/icon-maskable-512.png?v=grid", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }

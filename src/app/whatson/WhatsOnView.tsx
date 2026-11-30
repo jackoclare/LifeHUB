@@ -83,7 +83,7 @@ export function WhatsOnView() {
       {data && !data.configured ? (
         <section className="card space-y-2 p-5">
           <p className="flex items-center gap-2 font-display text-lg font-semibold">
-            <Ticket size={20} className="text-[#00e5ff]" /> Switch on live listings (free, 3 minutes)
+            <Ticket size={20} className="text-[#64d2ff]" /> Switch on live listings (free, 3 minutes)
           </p>
           <ol className="list-decimal space-y-1.5 pl-5 text-sm text-muted">
             <li>
@@ -121,7 +121,7 @@ export function WhatsOnView() {
                     <img src={e.image} alt="" loading="lazy" className="aspect-[16/8] w-full object-cover opacity-90" />
                   )}
                   <div className="p-4">
-                    <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[#b15cff]">
+                    <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[#bf5af2]">
                       {when}
                       {e.time ? ` · ${e.time}` : ""}
                       {e.kind ? ` · ${e.kind}` : ""}

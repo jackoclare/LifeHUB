@@ -47,18 +47,18 @@ function Route({ pts, live = false, h = 220 }: { pts: [number, number][]; live?:
     <svg viewBox={`0 0 ${W} ${h}`} className="w-full" role="img" aria-label="Your route">
       <defs>
         <linearGradient id="routeGrad" x1="0" x2="1">
-          <stop offset="0" stopColor="#00e5ff" />
-          <stop offset="1" stopColor="#a855ff" />
+          <stop offset="0" stopColor="#64d2ff" />
+          <stop offset="1" stopColor="#bf5af2" />
         </linearGradient>
         <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M20 0H0V20" fill="none" stroke="rgb(0 229 255 / 0.06)" />
+          <path d="M20 0H0V20" fill="none" stroke="rgb(100 210 255 / 0.06)" />
         </pattern>
       </defs>
       <rect width={W} height={h} fill="url(#grid)" />
       {d ? (
         <>
-          <path d={d.path} fill="none" stroke="url(#routeGrad)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 6px #00e5ff)" }} />
-          <circle cx={d.start[0]} cy={d.start[1]} r="5" fill="#00f5a0" />
+          <path d={d.path} fill="none" stroke="url(#routeGrad)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 6px #64d2ff)" }} />
+          <circle cx={d.start[0]} cy={d.start[1]} r="5" fill="#30d158" />
           <circle cx={d.end[0]} cy={d.end[1]} r="6" fill="#fff" className={live ? "live-dot" : ""} style={{ filter: "drop-shadow(0 0 8px #fff)" }} />
         </>
       ) : (
@@ -224,7 +224,7 @@ export function MoveView() {
       </section>
 
       <div className="grid grid-cols-2 gap-3">
-        <button className="move-start" style={{ "--tile": "#00e5ff" } as React.CSSProperties} onClick={() => start("walk")}>
+        <button className="move-start" style={{ "--tile": "#64d2ff" } as React.CSSProperties} onClick={() => start("walk")}>
           <Footprints size={34} />
           <span className="font-display text-xl font-bold">Walk</span>
         </button>

@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   applicationName: "LifeHub",
   appleWebApp: { capable: true, title: "LifeHub", statusBarStyle: "black-translucent" },
   icons: {
-    icon: [{ url: "/icons/icon-192.png?v=lh", sizes: "192x192", type: "image/png" }],
-    apple: [{ url: "/icons/apple-touch-icon.png?v=lh", sizes: "180x180" }],
+    icon: [{ url: "/icons/icon-192.png?v=grid", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/icons/apple-touch-icon.png?v=grid", sizes: "180x180" }],
   },
   formatDetection: { telephone: false },
   robots: { index: false, follow: false }, // private app — keep out of Google
@@ -25,7 +25,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1c1e" },
     { media: "(prefers-color-scheme: light)", color: "#f2f2f7" },
   ],
 };

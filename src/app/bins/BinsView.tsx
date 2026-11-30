@@ -153,12 +153,12 @@ export function BinsView() {
 
       {list.length > 0 && (
         <label className="card flex items-center gap-3 p-4">
-          <BellRing size={18} className="text-[#00e5ff]" />
+          <BellRing size={18} className="text-[#64d2ff]" />
           <span className="flex-1 text-sm">
             <b>Remind me the night before</b>
             <span className="block text-xs text-muted">Push at about 7pm with which bins go out.</span>
           </span>
-          <input type="checkbox" className="size-5 accent-[#00e5ff]" checked={setup?.remind ?? true} onChange={(e) => save(list, e.target.checked)} />
+          <input type="checkbox" className="size-5 accent-[#64d2ff]" checked={setup?.remind ?? true} onChange={(e) => save(list, e.target.checked)} />
         </label>
       )}
 

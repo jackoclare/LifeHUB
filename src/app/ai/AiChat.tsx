@@ -164,7 +164,7 @@ export function AiChat() {
             <p className="mt-1 max-w-sm text-sm text-muted">Say it how you&apos;d say it — I&apos;ll put everything in the right place: calendar, shopping, meals, wish list, house jobs. Or just ask me anything.</p>
             {voice.error && <p className="mt-2 text-sm text-[#ff6b61]">{voice.error}</p>}
 
-            <p className="mt-6 text-[0.66rem] font-bold uppercase tracking-[0.14em] text-[#00e5ff]">Try saying</p>
+            <p className="mt-6 text-[0.66rem] font-bold uppercase tracking-[0.14em] text-[#64d2ff]">Try saying</p>
             <div className="mt-2 flex flex-wrap justify-center gap-2">
               {DO_EXAMPLES.map((ex) => (
                 <button key={ex} className="chip ai-chip min-h-9 px-3!" onClick={() => send(ex, null)}>

@@ -68,7 +68,7 @@ export function HabitsView() {
 
   return (
     <div className="space-y-5">
-      <section className="neon-panel flex items-center gap-4 rounded-[1.9rem] p-5" style={{ "--tile": allDone ? "#00f5a0" : "#00e5ff" } as React.CSSProperties}>
+      <section className="neon-panel flex items-center gap-4 rounded-[1.9rem] p-5" style={{ "--tile": allDone ? "#30d158" : "#64d2ff" } as React.CSSProperties}>
         <Mascot mood={allDone ? "party" : doneToday ? "happy" : "sleepy"} size={72} />
         <div>
           <p className="neon-number font-display text-4xl font-bold tabular-nums">
@@ -91,7 +91,7 @@ export function HabitsView() {
                 <p className="truncate font-semibold">{h.name}</p>
                 <div className="mt-1 flex gap-1" aria-label="Last 14 days">
                   {Array.from({ length: 14 }, (_, i) => 13 - i).map((i) => (
-                    <span key={i} className={`h-1.5 flex-1 rounded-full ${h.done.includes(daysAgo(i)) ? "bg-[#00f5a0] shadow-[0_0_6px_#00f5a0]" : "bg-white/10"}`} />
+                    <span key={i} className={`h-1.5 flex-1 rounded-full ${h.done.includes(daysAgo(i)) ? "bg-[#30d158] shadow-[0_0_6px_#30d158]" : "bg-white/10"}`} />
                   ))}
                 </div>
               </div>

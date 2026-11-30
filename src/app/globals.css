@@ -1472,18 +1472,18 @@ h3,
   --text: #ffffff;
   --text-muted: rgb(255 255 255 / 0.62);
   --text-faint: rgb(255 255 255 / 0.36);
-  --accent: #00e5ff;
-  --accent-soft: rgb(0 229 255 / 0.12);
-  --ring: rgb(0 229 255 / 0.55);
-  --neon: linear-gradient(120deg, #00e5ff 0%, #3d7bff 50%, #a855ff 100%);
+  --accent: #64d2ff;
+  --accent-soft: rgb(100 210 255 / 0.12);
+  --ring: rgb(100 210 255 / 0.55);
+  --neon: linear-gradient(120deg, #64d2ff 0%, #0a84ff 50%, #bf5af2 100%);
 
   /* brighter section colours (no pink) */
-  --c-money: #00f5a0;
+  --c-money: #30d158;
   --c-travel: #2f9bff;
-  --c-sport: #b15cff;
+  --c-sport: #bf5af2;
   --c-health: #ff4545;
   --c-shop: #ffb020;
-  --c-discover: #00e5ff;
+  --c-discover: #64d2ff;
   --c-tv: #7c6cff;
   --c-news: #a1a1aa;
 }
@@ -1553,7 +1553,7 @@ h3,
     inset 0 1px 0 rgb(255 255 255 / 0.08),
     inset 0 0 0 1px rgb(255 255 255 / 0.1),
     0 18px 40px -12px rgb(0 0 0 / 0.9),
-    0 0 40px -18px rgb(0 229 255 / 0.5);
+    0 0 40px -18px rgb(100 210 255 / 0.5);
 }
 
 /* Buttons: neon gradient with a glow, black text for punch */
@@ -1561,7 +1561,7 @@ h3,
   background: var(--neon);
   color: #000;
   font-weight: 700;
-  box-shadow: 0 0 24px -6px rgb(0 229 255 / 0.7);
+  box-shadow: 0 0 24px -6px rgb(100 210 255 / 0.7);
 }
 [data-theme="dark"] .btn-ghost {
   background: rgb(255 255 255 / 0.06);
@@ -1583,7 +1583,7 @@ h3,
 /* ---------- Home hero: black with an animated neon edge ---------- */
 .hero-dark {
   background: #030305 !important;
-  box-shadow: 0 30px 70px -30px rgb(0 229 255 / 0.35) !important;
+  box-shadow: 0 30px 70px -30px rgb(100 210 255 / 0.35) !important;
 }
 .hero-dark::before {
   /* the glowing animated border */
@@ -1593,7 +1593,7 @@ h3,
   z-index: 0;
   border-radius: inherit;
   padding: 1.5px;
-  background: conic-gradient(from var(--edge, 0deg), #00e5ff, #3d7bff, #a855ff, #00f5a0, #00e5ff);
+  background: conic-gradient(from var(--edge, 0deg), #64d2ff, #0a84ff, #bf5af2, #30d158, #64d2ff);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -1612,11 +1612,11 @@ h3,
 }
 .hero-dark .hero-grid {
   background-image:
-    linear-gradient(rgb(0 229 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(0 229 255 / 0.05) 1px, transparent 1px);
+    linear-gradient(rgb(100 210 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(100 210 255 / 0.05) 1px, transparent 1px);
 }
 .hero-glow-a {
-  background: rgb(0 229 255 / 0.28);
+  background: rgb(100 210 255 / 0.28);
 }
 .hero-glow-b {
   background: rgb(168 85 255 / 0.22);
@@ -1628,25 +1628,25 @@ h3,
   background-clip: text;
   color: transparent;
   text-shadow: none;
-  filter: drop-shadow(0 0 18px rgb(0 229 255 / 0.45));
+  filter: drop-shadow(0 0 18px rgb(100 210 255 / 0.45));
 }
 .hero-dark .hero-glass {
   background: rgb(255 255 255 / 0.035);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
 }
 .hero-chip-label {
-  color: #00e5ff;
+  color: #64d2ff;
   opacity: 0.85;
 }
 
 /* Mascot ring: a neon circle around the stick man */
 .john-ring {
   background: radial-gradient(circle at 50% 40%, #0d1a24, #000) !important;
-  box-shadow: 0 0 0 1.5px rgb(0 229 255 / 0.7), 0 0 22px -2px rgb(0 229 255 / 0.6) !important;
+  box-shadow: 0 0 0 1.5px rgb(100 210 255 / 0.7), 0 0 22px -2px rgb(100 210 255 / 0.6) !important;
 }
 [data-theme="dark"] .assistant-fab {
   background: #000 !important;
-  box-shadow: 0 0 0 1.5px rgb(0 229 255 / 0.75), 0 0 28px -4px rgb(0 229 255 / 0.7) !important;
+  box-shadow: 0 0 0 1.5px rgb(100 210 255 / 0.75), 0 0 28px -4px rgb(100 210 255 / 0.7) !important;
 }
 
 /* Quick tiles: black squares whose icon glows */
@@ -1666,14 +1666,14 @@ h3,
 
 /* Sidebar + tab bar: active item lights up in neon */
 [data-theme="dark"] .nav-active {
-  background: rgb(0 229 255 / 0.1) !important;
+  background: rgb(100 210 255 / 0.1) !important;
   color: #fff !important;
-  box-shadow: inset 0 0 0 1px rgb(0 229 255 / 0.35), 0 0 20px -8px rgb(0 229 255 / 0.8);
+  box-shadow: inset 0 0 0 1px rgb(100 210 255 / 0.35), 0 0 20px -8px rgb(100 210 255 / 0.8);
 }
 .brand-logo {
   background: var(--neon) !important;
   color: #000 !important;
-  box-shadow: 0 0 18px -2px rgb(0 229 255 / 0.75) !important;
+  box-shadow: 0 0 18px -2px rgb(100 210 255 / 0.75) !important;
 }
 
 /* Sport keeps its scoreboard feel, on pure black */
@@ -1692,7 +1692,7 @@ h3,
 }
 
 [data-theme="dark"] ::selection {
-  background: rgb(0 229 255 / 0.35);
+  background: rgb(100 210 255 / 0.35);
 }
 
 /* Headline panels (e.g. Money): black with a glowing edge in the section colour */
@@ -1716,7 +1716,7 @@ h3,
 [data-theme="dark"] .neon-btn {
   background: var(--neon);
   color: #000;
-  box-shadow: 0 0 24px -6px rgb(0 229 255 / 0.8);
+  box-shadow: 0 0 24px -6px rgb(100 210 255 / 0.8);
 }
 
 /* ---------- Fast mode (19 Nov): snappier motion everywhere ---------- */
@@ -1757,7 +1757,7 @@ h3,
   transition: box-shadow 0.4s ease;
 }
 .scoreboard-win {
-  box-shadow: inset 0 0 0 1.5px rgb(0 245 160 / 0.55), 0 0 40px -14px rgb(0 245 160 / 0.8);
+  box-shadow: inset 0 0 0 1.5px rgb(48 209 88 / 0.55), 0 0 40px -14px rgb(48 209 88 / 0.8);
 }
 .scoreboard-lose {
   box-shadow: inset 0 0 0 1.5px rgb(255 69 69 / 0.5), 0 0 40px -16px rgb(255 69 69 / 0.7);
@@ -1769,10 +1769,10 @@ h3,
   letter-spacing: -0.03em;
   padding-top: 0.4rem;
   color: #fff;
-  text-shadow: 0 0 26px rgb(0 229 255 / 0.55);
+  text-shadow: 0 0 26px rgb(100 210 255 / 0.55);
 }
 .scoreboard-win .scoreboard-score {
-  text-shadow: 0 0 28px rgb(0 245 160 / 0.7);
+  text-shadow: 0 0 28px rgb(48 209 88 / 0.7);
 }
 .scoreboard-clock {
   display: inline-flex;
@@ -1804,7 +1804,7 @@ h3,
 @keyframes goal-flash {
   0% {
     transform: scale(1.04);
-    box-shadow: inset 0 0 0 2px #fff, 0 0 80px 10px rgb(0 229 255 / 0.8);
+    box-shadow: inset 0 0 0 2px #fff, 0 0 80px 10px rgb(100 210 255 / 0.8);
   }
   100% {
     transform: none;
@@ -1821,8 +1821,8 @@ h3,
   height: 9rem;
   border-radius: 999px;
   color: #000;
-  background: radial-gradient(circle at 35% 30%, #7ff6ff 0%, #00e5ff 35%, #3d7bff 70%, #a855ff 100%);
-  box-shadow: 0 0 calc(40px + var(--lvl) * 60px) calc(var(--lvl) * 18px) rgb(0 229 255 / 0.55), inset 0 2px 10px rgb(255 255 255 / 0.5);
+  background: radial-gradient(circle at 35% 30%, #7ff6ff 0%, #64d2ff 35%, #0a84ff 70%, #bf5af2 100%);
+  box-shadow: 0 0 calc(40px + var(--lvl) * 60px) calc(var(--lvl) * 18px) rgb(100 210 255 / 0.55), inset 0 2px 10px rgb(255 255 255 / 0.5);
   transform: scale(calc(1 + var(--lvl) * 0.12));
   transition: transform 0.08s linear, box-shadow 0.08s linear;
   animation: orb-breathe 3.2s ease-in-out infinite;
@@ -1832,7 +1832,7 @@ h3,
 }
 .ai-orb.is-listening {
   animation: none;
-  background: radial-gradient(circle at 35% 30%, #ffb3ad 0%, #ff5a4f 40%, #a855ff 100%);
+  background: radial-gradient(circle at 35% 30%, #ffb3ad 0%, #ff5a4f 40%, #bf5af2 100%);
   box-shadow: 0 0 calc(40px + var(--lvl) * 80px) calc(var(--lvl) * 24px) rgb(255 90 79 / 0.55), inset 0 2px 10px rgb(255 255 255 / 0.5);
 }
 @keyframes orb-breathe {
@@ -1844,7 +1844,7 @@ h3,
   position: absolute;
   inset: -14px;
   border-radius: inherit;
-  border: 1.5px solid rgb(0 229 255 / 0.35);
+  border: 1.5px solid rgb(100 210 255 / 0.35);
   animation: orb-ring 2.6s ease-out infinite;
   pointer-events: none;
 }
@@ -1866,11 +1866,11 @@ h3,
   }
 }
 .ai-chip {
-  box-shadow: inset 0 0 0 1px rgb(0 229 255 / 0.35) !important;
+  box-shadow: inset 0 0 0 1px rgb(100 210 255 / 0.35) !important;
   color: #c9faff !important;
 }
 .ai-bubble-me {
-  background: linear-gradient(135deg, #00e5ff, #3d7bff 60%, #a855ff);
+  background: linear-gradient(135deg, #64d2ff, #0a84ff 60%, #bf5af2);
   color: #000;
   font-weight: 500;
 }
@@ -1879,8 +1879,8 @@ h3,
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
 }
 .ai-receipt {
-  background: rgb(0 245 160 / 0.07);
-  box-shadow: inset 0 0 0 1px rgb(0 245 160 / 0.35);
+  background: rgb(48 209 88 / 0.07);
+  box-shadow: inset 0 0 0 1px rgb(48 209 88 / 0.35);
   animation: rise 0.3s var(--spring) both;
 }
 .ai-receipt-bad {
@@ -1889,16 +1889,16 @@ h3,
 }
 .ai-dock {
   background: #0b0b0e;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 0 40px -20px rgb(0 229 255 / 0.6);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 0 40px -20px rgb(100 210 255 / 0.6);
 }
 .ai-dock:focus-within {
-  box-shadow: inset 0 0 0 1px rgb(0 229 255 / 0.5), 0 0 40px -14px rgb(0 229 255 / 0.7);
+  box-shadow: inset 0 0 0 1px rgb(100 210 255 / 0.5), 0 0 40px -14px rgb(100 210 255 / 0.7);
 }
 .ai-mic {
   --lvl: 0;
   color: #000;
-  background: var(--neon, linear-gradient(120deg, #00e5ff, #3d7bff, #a855ff));
-  box-shadow: 0 0 18px -4px rgb(0 229 255 / 0.8);
+  background: var(--neon, linear-gradient(120deg, #64d2ff, #0a84ff, #bf5af2));
+  box-shadow: 0 0 18px -4px rgb(100 210 255 / 0.8);
 }
 .ai-mic.is-listening {
   background: #ff5a4f;
@@ -1912,7 +1912,7 @@ h3,
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: #00e5ff;
+  background: #64d2ff;
   animation: typing 1s ease-in-out infinite;
 }
 .ai-typing i:nth-child(2) {
@@ -1939,12 +1939,12 @@ h3,
 }
 .habit-tick.is-on {
   color: #000;
-  background: linear-gradient(135deg, #00f5a0, #00e5ff);
-  box-shadow: 0 0 22px -4px #00f5a0;
+  background: linear-gradient(135deg, #30d158, #64d2ff);
+  box-shadow: 0 0 22px -4px #30d158;
   animation: tick 0.3s ease both;
 }
 .habit-done {
-  box-shadow: inset 0 0 0 1px rgb(0 245 160 / 0.35), 0 0 30px -18px #00f5a0 !important;
+  box-shadow: inset 0 0 0 1px rgb(48 209 88 / 0.35), 0 0 30px -18px #30d158 !important;
 }
 
 /* ---------- Christmas mode (December) ---------- */
@@ -1977,14 +1977,14 @@ h3,
   transition: transform 0.15s var(--bounce), box-shadow 0.2s ease, background 0.2s ease;
 }
 .quiz-opt:not(:disabled):hover {
-  box-shadow: inset 0 0 0 1.5px rgb(177 92 255 / 0.6);
+  box-shadow: inset 0 0 0 1.5px rgb(191 90 242 / 0.6);
 }
 .quiz-opt:not(:disabled):active {
   transform: scale(0.97);
 }
 .quiz-right {
-  background: rgb(0 245 160 / 0.12);
-  box-shadow: inset 0 0 0 1.5px #00f5a0, 0 0 20px -8px #00f5a0;
+  background: rgb(48 209 88 / 0.12);
+  box-shadow: inset 0 0 0 1.5px #30d158, 0 0 20px -8px #30d158;
   color: #b6ffe2;
 }
 .quiz-wrong {
@@ -2031,7 +2031,7 @@ h3,
 }
 
 .text-neon {
-  background: var(--neon, linear-gradient(120deg, #00e5ff, #3d7bff 50%, #a855ff));
+  background: var(--neon, linear-gradient(120deg, #64d2ff, #0a84ff 50%, #bf5af2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2049,7 +2049,7 @@ h3,
   z-index: -1;
   padding: 1.5px;
   border-radius: inherit;
-  background: conic-gradient(from var(--spin), transparent 0 55%, #00e5ff 70%, #7c6cff 82%, transparent 95%);
+  background: conic-gradient(from var(--spin), transparent 0 55%, #64d2ff 70%, #7c6cff 82%, transparent 95%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -2077,8 +2077,8 @@ h3,
   z-index: 60;
   transform-origin: left;
   transform: scaleX(var(--scroll, 0));
-  background: linear-gradient(90deg, #00e5ff, #3d7bff, #a855ff);
-  box-shadow: 0 0 12px #00e5ff;
+  background: linear-gradient(90deg, #64d2ff, #0a84ff, #bf5af2);
+  box-shadow: 0 0 12px #64d2ff;
   pointer-events: none;
 }
 
@@ -2106,8 +2106,8 @@ kbd {
 }
 .search-orb {
   margin-top: -1.1rem;
-  background: var(--neon, linear-gradient(120deg, #00e5ff, #3d7bff, #a855ff));
-  box-shadow: 0 0 0 4px var(--bg), 0 0 26px -2px rgb(0 229 255 / 0.75);
+  background: var(--neon, linear-gradient(120deg, #64d2ff, #0a84ff, #bf5af2));
+  box-shadow: 0 0 0 4px var(--bg), 0 0 26px -2px rgb(100 210 255 / 0.75);
   transition: transform 0.15s var(--bounce);
   animation: rv-orb 3.2s ease-in-out infinite;
 }
@@ -2266,8 +2266,8 @@ html.palette-open {
 }
 .show-off-btn {
   color: #000;
-  background: var(--neon, linear-gradient(120deg, #00e5ff, #3d7bff, #a855ff));
-  box-shadow: 0 0 24px -8px rgb(0 229 255 / 0.9);
+  background: var(--neon, linear-gradient(120deg, #64d2ff, #0a84ff, #bf5af2));
+  box-shadow: 0 0 24px -8px rgb(100 210 255 / 0.9);
   transition: transform 0.15s var(--bounce), box-shadow 0.2s ease;
 }
 .show-off-btn:hover {
@@ -2322,7 +2322,7 @@ html.palette-open {
 }
 .showcase-banner {
   background:
-    radial-gradient(80% 140% at 0% 0%, rgb(0 229 255 / 0.16), transparent 60%),
+    radial-gradient(80% 140% at 0% 0%, rgb(100 210 255 / 0.16), transparent 60%),
     radial-gradient(80% 140% at 100% 100%, rgb(124 108 255 / 0.18), transparent 60%),
     color-mix(in srgb, var(--surface) 90%, transparent);
   transition: transform 0.18s var(--bounce);
@@ -2332,8 +2332,8 @@ html.palette-open {
 }
 .showcase-banner-icon {
   color: #000;
-  background: var(--neon, linear-gradient(120deg, #00e5ff, #3d7bff, #a855ff));
-  box-shadow: 0 0 24px -6px rgb(0 229 255 / 0.9);
+  background: var(--neon, linear-gradient(120deg, #64d2ff, #0a84ff, #bf5af2));
+  box-shadow: 0 0 24px -6px rgb(100 210 255 / 0.9);
 }
 
 /* Spotlight + neon edge on every interactive card, not just Home */
@@ -2421,12 +2421,12 @@ html.palette-open {
 .sc-glass .text-muted { color: rgb(255 255 255 / 0.6); }
 .sc-glass .text-faint { color: rgb(255 255 255 / 0.4); }
 .showcase-wordmark {
-  background: linear-gradient(100deg, #fff 20%, #00e5ff 40%, #7c6cff 55%, #fff 75%);
+  background: linear-gradient(100deg, #fff 20%, #64d2ff 40%, #7c6cff 55%, #fff 75%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 30px rgb(0 229 255 / 0.45));
+  filter: drop-shadow(0 0 30px rgb(100 210 255 / 0.45));
   animation: sc-in 0.6s 0.1s both, rv-shine 3s 0.6s linear infinite;
 }
 @keyframes rv-shine {
@@ -2444,13 +2444,13 @@ html.palette-open {
   from { opacity: 0; transform: translateY(20px) scale(0.3); }
 }
 .sc-bubble {
-  background: linear-gradient(120deg, #00e5ff, #3d7bff);
-  box-shadow: 0 0 30px -10px #00e5ff;
+  background: linear-gradient(120deg, #64d2ff, #0a84ff);
+  box-shadow: 0 0 30px -10px #64d2ff;
   animation: sc-in 0.3s ease both;
 }
 .sc-receipt {
   background: rgb(255 255 255 / 0.08);
-  box-shadow: inset 0 0 0 1px rgb(0 245 160 / 0.4);
+  box-shadow: inset 0 0 0 1px rgb(48 209 88 / 0.4);
   animation: sc-pop 0.4s var(--bounce) both;
 }
 .caret {
@@ -2466,8 +2466,8 @@ html.palette-open {
   50% { opacity: 0; }
 }
 .sc-cta {
-  background: linear-gradient(120deg, #00e5ff, #3d7bff 55%, #a855ff);
-  box-shadow: 0 0 34px -6px rgb(0 229 255 / 0.9);
+  background: linear-gradient(120deg, #64d2ff, #0a84ff 55%, #bf5af2);
+  box-shadow: 0 0 34px -6px rgb(100 210 255 / 0.9);
   transition: transform 0.15s var(--bounce);
 }
 .sc-cta:active {
@@ -2519,4 +2519,271 @@ html.palette-open {
 .fb-item:hover {
   transform: translateY(-2px);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sport) 45%, transparent), 0 14px 30px -18px var(--c-sport);
+}
+
+/* =====================================================================
+   CLEAN DARK (30 Nov) — Jack went off neon. Apple-style dark: charcoal
+   greys, solid iPhone colours, soft shadows, NO glows. Sits last so it
+   wins over the neon blocks above. No pink.
+   ===================================================================== */
+[data-theme="dark"] {
+  --bg: #1c1c1e;
+  --bg-elevated: #2c2c2e;
+  --surface: #2c2c2e;
+  --surface-2: #3a3a3c;
+  --border: rgb(255 255 255 / 0.1);
+  --text: #ffffff;
+  --text-muted: rgb(235 235 245 / 0.62);
+  --text-faint: rgb(235 235 245 / 0.34);
+  --accent: #0a84ff;
+  --accent-soft: rgb(10 132 255 / 0.18);
+  --ring: rgb(10 132 255 / 0.55);
+  --neon: #0a84ff;
+  --c-money: #30d158;
+  --c-travel: #0a84ff;
+  --c-sport: #bf5af2;
+  --c-health: #ff453a;
+  --c-shop: #ff9f0a;
+  --c-discover: #64d2ff;
+  --c-tv: #5e5ce6;
+  --c-news: #98989d;
+}
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: var(--bg);
+}
+
+/* No decorative glows, grids or auroras */
+html[data-theme="dark"] .aurora,
+html[data-theme="dark"] .dot-grid,
+html[data-theme="dark"] .hero-grid,
+html[data-theme="dark"] .hero-glow,
+html[data-theme="dark"] .hero-sweep,
+html[data-theme="dark"] .hero-dark::before,
+html[data-theme="dark"] .neon-ring::before,
+html[data-theme="dark"] .dash-card::after {
+  display: none !important;
+}
+html[data-theme="dark"] .living-bg {
+  opacity: 0.35;
+}
+
+/* Cards: solid grey, rounded, soft shadow */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .dash-card {
+  background: var(--surface) !important;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 8px 24px -16px rgb(0 0 0 / 0.6) !important;
+}
+@media (hover: hover) {
+  html[data-theme="dark"] .dash-card:hover,
+  html[data-theme="dark"] .card-interactive:hover,
+  html[data-theme="dark"] .app-row:hover {
+    background: #333336 !important;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 14px 30px -18px rgb(0 0 0 / 0.7) !important;
+  }
+}
+html[data-theme="dark"] .dash-card::before,
+html[data-theme="dark"] .hero-card::after {
+  display: none;
+}
+
+/* Icons: iPhone-style solid colour squares with white symbols */
+html[data-theme="dark"] .icon-tile,
+html[data-theme="dark"] .side-icon,
+html[data-theme="dark"] .palette-icon,
+html[data-theme="dark"] .hub-badge,
+html[data-theme="dark"] .app-icon,
+html[data-theme="dark"] .showcase-banner-icon {
+  background: var(--tile, var(--accent)) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .app-icon {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tile) 100%, #fff 12%), var(--tile)) !important;
+  box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.7) !important;
+}
+html[data-theme="dark"] .icon-tile svg,
+html[data-theme="dark"] .app-icon svg,
+html[data-theme="dark"] .quick-tile svg {
+  filter: none !important;
+}
+html[data-theme="dark"] .app-tile:hover .app-icon {
+  transform: translateY(-2px);
+}
+
+/* Quick actions: grey squares, coloured symbol */
+html[data-theme="dark"] .quick-tile {
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .quick-action:hover .quick-tile,
+html[data-theme="dark"] .quick-action:active .quick-tile {
+  background: var(--surface-2) !important;
+  box-shadow: none !important;
+}
+
+/* Bars */
+html[data-theme="dark"] .glass,
+html[data-theme="dark"] .liquid {
+  background: rgb(28 28 30 / 0.82) !important;
+}
+html[data-theme="dark"] .liquid.tabbar {
+  background: rgb(44 44 46 / 0.88) !important;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.12), 0 12px 30px -10px rgb(0 0 0 / 0.7) !important;
+}
+
+/* Buttons: solid iPhone blue, white text */
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .neon-btn,
+html[data-theme="dark"] .show-off-btn,
+html[data-theme="dark"] .sc-cta {
+  background: var(--accent) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .btn-ghost,
+html[data-theme="dark"] .chip {
+  background: var(--surface-2);
+  box-shadow: none;
+}
+html[data-theme="dark"] .large-title,
+html[data-theme="dark"] .hero-clock,
+html[data-theme="dark"] .text-neon,
+html[data-theme="dark"] .showcase-wordmark {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--text) !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+html[data-theme="dark"] .text-neon {
+  color: var(--accent) !important;
+}
+
+/* Home hero: plain grey card */
+html[data-theme="dark"] .hero-dark {
+  background: var(--surface) !important;
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.7) !important;
+}
+html[data-theme="dark"] .hero-dark .hero-glass,
+html[data-theme="dark"] .hero-glass {
+  background: var(--surface-2) !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .hero-chip-label {
+  color: var(--text-faint);
+  opacity: 1;
+}
+html[data-theme="dark"] .john-ring,
+html[data-theme="dark"] .assistant-fab {
+  background: var(--surface-2) !important;
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.7) !important;
+}
+html[data-theme="dark"] .nav-active {
+  background: var(--surface-2) !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .brand-logo {
+  background: #2c2c2e !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .neon-panel {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 30%, transparent);
+}
+html[data-theme="dark"] .neon-panel .neon-number {
+  text-shadow: none;
+}
+html[data-theme="dark"] ::selection {
+  background: rgb(10 132 255 / 0.4);
+}
+
+/* New 30 Nov pieces without the glow */
+html[data-theme="dark"] .scroll-progress {
+  background: var(--accent);
+  box-shadow: none;
+}
+html[data-theme="dark"] .search-orb {
+  background: var(--accent);
+  color: #fff;
+  animation: none;
+  box-shadow: 0 0 0 4px rgb(44 44 46), 0 6px 16px -6px rgb(0 0 0 / 0.8);
+}
+html[data-theme="dark"] .search-pill:hover,
+html[data-theme="dark"] .search-pill:focus-within {
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+html[data-theme="dark"] .palette {
+  background: rgb(44 44 46 / 0.96);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8);
+}
+html[data-theme="dark"] .palette-row-on {
+  background: var(--surface-2);
+  box-shadow: none;
+}
+html[data-theme="dark"] .palette-chip {
+  color: var(--text);
+  background: var(--surface-2);
+  box-shadow: none;
+}
+html[data-theme="dark"] .side-link-on {
+  background: var(--surface-2);
+  box-shadow: none;
+}
+html[data-theme="dark"] .side-link-on::before {
+  box-shadow: none;
+}
+html[data-theme="dark"] .side-small-icon {
+  opacity: 1;
+}
+html[data-theme="dark"] .showcase-banner {
+  background: var(--surface);
+}
+html[data-theme="dark"] .fb-tab-on {
+  background: var(--text);
+  color: #000;
+  box-shadow: none;
+}
+html[data-theme="dark"] .fb-lead,
+html[data-theme="dark"] .fb-lead:hover,
+html[data-theme="dark"] .fb-item:hover {
+  box-shadow: 0 12px 30px -18px rgb(0 0 0 / 0.8);
+}
+
+/* Show off mode: calm dark, no neon */
+.showcase {
+  background: #1c1c1e !important;
+}
+.showcase-bg {
+  background: radial-gradient(50% 40% at 50% 30%, color-mix(in srgb, var(--slide) 22%, transparent), transparent 70%) !important;
+  filter: blur(60px);
+}
+.showcase-grid {
+  display: none;
+}
+.sc-glass {
+  background: #2c2c2e;
+  box-shadow: 0 20px 50px -30px rgb(0 0 0 / 0.9);
+}
+.wall-icon {
+  color: #fff;
+  background: var(--tile);
+  box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.8);
+}
+.sc-bubble {
+  background: #0a84ff;
+  color: #fff;
+  box-shadow: none;
+}
+.sc-bubble .caret {
+  background: #fff;
+}
+.sc-receipt {
+  background: #2c2c2e;
+  box-shadow: none;
+}
+.story-fill {
+  box-shadow: none;
 }

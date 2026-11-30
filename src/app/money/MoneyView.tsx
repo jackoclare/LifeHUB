@@ -65,7 +65,7 @@ export function MoneyView() {
   return (
     <div className="space-y-4">
       {/* Headline: bills this month + payday */}
-      <section className="neon-panel overflow-hidden rounded-[1.9rem] p-5 text-white" style={{ "--tile": "#00f5a0" } as React.CSSProperties}>
+      <section className="neon-panel overflow-hidden rounded-[1.9rem] p-5 text-white" style={{ "--tile": "#30d158" } as React.CSSProperties}>
         <p className="text-sm text-white/80">Going out this month</p>
         <p className="neon-number num-in mt-1 font-display text-[2.6rem] font-bold leading-none tabular-nums">{gbp(monthlyBills, 2)}</p>
         <div className="mt-4 flex flex-wrap gap-2">

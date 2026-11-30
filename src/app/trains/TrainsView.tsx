@@ -61,7 +61,7 @@ export function useBoard(from: string, to: string | null, rows = 10) {
 
 function status(s: Svc) {
   if (s.cancelled) return { text: "Cancelled", colour: "#ff4545" };
-  if (s.etd === "On time") return { text: "On time", colour: "#00f5a0" };
+  if (s.etd === "On time") return { text: "On time", colour: "#30d158" };
   if (s.etd === "Delayed") return { text: "Delayed", colour: "#ffb020" };
   if (/^\d\d:\d\d$/.test(s.etd)) return { text: `Exp ${s.etd}`, colour: "#ffb020" };
   return { text: s.etd || "—", colour: "var(--text-muted)" };
@@ -141,7 +141,7 @@ export function TrainsView() {
                 const st = status(s);
                 const mine = usual && usual.from === from && usual.time === s.std && (!usual.to || usual.to === to);
                 return (
-                  <li key={s.id} className={`flex items-start gap-3 border-b border-line px-4 py-3 last:border-0 ${mine ? "bg-[#00e5ff]/5" : ""}`}>
+                  <li key={s.id} className={`flex items-start gap-3 border-b border-line px-4 py-3 last:border-0 ${mine ? "bg-[#64d2ff]/5" : ""}`}>
                     <div className="w-14 shrink-0">
                       <p className={`font-display text-lg font-bold tabular-nums ${s.cancelled ? "text-faint line-through" : ""}`}>{s.std}</p>
                       <p className="text-[0.7rem] font-bold" style={{ color: st.colour }}>
@@ -151,7 +151,7 @@ export function TrainsView() {
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">
                         {s.destination}
-                        {mine && <span className="ml-2 rounded-full bg-[#00e5ff]/15 px-2 py-0.5 text-[0.65rem] font-bold text-[#00e5ff]">YOUR TRAIN</span>}
+                        {mine && <span className="ml-2 rounded-full bg-[#64d2ff]/15 px-2 py-0.5 text-[0.65rem] font-bold text-[#64d2ff]">YOUR TRAIN</span>}
                       </p>
                       <p className="truncate text-xs text-muted">
                         {s.operator}
@@ -203,7 +203,7 @@ function SetupCard({ from }: { from: string }) {
   return (
     <section className="card space-y-3 p-5">
       <p className="flex items-center gap-2 font-display text-lg font-semibold">
-        <TrainFront size={20} className="text-[#00e5ff]" /> Switch on live trains (free, 5 minutes)
+        <TrainFront size={20} className="text-[#64d2ff]" /> Switch on live trains (free, 5 minutes)
       </p>
       <ol className="list-decimal space-y-1.5 pl-5 text-sm text-muted">
         <li>
@@ -234,7 +234,7 @@ function UsualTrainCard({ usual, from, to }: { usual: UsualTrain | null | undefi
   return (
     <section className="card p-4">
       <p className="flex items-center gap-2 font-semibold">
-        <BellRing size={17} className="text-[#00e5ff]" /> Your usual train
+        <BellRing size={17} className="text-[#64d2ff]" /> Your usual train
       </p>
       {usual ? (
         <p className="mt-1 text-sm text-muted">

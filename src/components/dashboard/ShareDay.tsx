@@ -31,7 +31,7 @@ function stickMan(c: CanvasRenderingContext2D, x: number, y: number, s: number, 
   c.strokeStyle = "#ffffff";
   c.lineWidth = 7 * s;
   c.lineCap = "round";
-  c.shadowColor = "#00e5ff";
+  c.shadowColor = "#64d2ff";
   c.shadowBlur = 24;
   c.beginPath();
   c.arc(x, y, 26 * s, 0, Math.PI * 2);
@@ -110,12 +110,12 @@ export function ShareDayButton({ now, next }: { now: Date | null; next: { title:
       }
       // neon border
       const edge = c.createLinearGradient(0, 0, W, H);
-      edge.addColorStop(0, "#00e5ff");
-      edge.addColorStop(0.5, "#3d7bff");
-      edge.addColorStop(0.8, "#a855ff");
-      edge.addColorStop(1, "#00f5a0");
+      edge.addColorStop(0, "#64d2ff");
+      edge.addColorStop(0.5, "#0a84ff");
+      edge.addColorStop(0.8, "#bf5af2");
+      edge.addColorStop(1, "#30d158");
       c.save();
-      c.shadowColor = "#00e5ff";
+      c.shadowColor = "#64d2ff";
       c.shadowBlur = 30;
       c.strokeStyle = edge;
       c.lineWidth = 5;
@@ -125,7 +125,7 @@ export function ShareDayButton({ now, next }: { now: Date | null; next: { title:
 
       const d = now ?? new Date();
       c.textBaseline = "alphabetic";
-      c.fillStyle = "#00e5ff";
+      c.fillStyle = "#64d2ff";
       c.font = `800 34px ${font}`;
       c.fillText("LIFEHUB", 100, 150);
       c.fillStyle = "#ffffff";
@@ -183,11 +183,11 @@ export function ShareDayButton({ now, next }: { now: Date | null; next: { title:
       };
       y = 600;
       if (live && live.phase !== "soon") {
-        card(y, live.phase === "ft" ? "Full time" : live.phase === "ht" ? "Half time" : `Live · ${live.minuteLabel}`, `${live.match.home} ${live.score[0]}–${live.score[1]} ${live.match.away}`, live.data?.league ?? "Matchday", "#00f5a0");
+        card(y, live.phase === "ft" ? "Full time" : live.phase === "ht" ? "Half time" : `Live · ${live.minuteLabel}`, `${live.match.home} ${live.score[0]}–${live.score[1]} ${live.match.away}`, live.data?.league ?? "Matchday", "#30d158");
       } else if (next) {
-        card(y, "Next up", next.title, next.when, "#3d7bff");
+        card(y, "Next up", next.title, next.when, "#0a84ff");
       } else {
-        card(y, "Next up", "Nothing planned", "Free day 😎", "#3d7bff");
+        card(y, "Next up", "Nothing planned", "Free day 😎", "#0a84ff");
       }
       y += 230;
       card(y, "Steps today", steps != null ? steps.toLocaleString("en-GB") : "—", steps != null ? (steps >= 10000 ? "Goal smashed 🔥" : `${Math.max(0, 10000 - steps).toLocaleString("en-GB")} to go`) : "Link Apple Health to show steps", "#ffb020");

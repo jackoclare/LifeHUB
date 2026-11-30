@@ -64,7 +64,7 @@ export function Scoreboard({ live }: { live: LiveState }) {
   return (
     <Link href={href} className={`scoreboard scoreboard-${tone} relative mt-5 block rounded-[1.5rem] p-4 ${flash ? "scoreboard-flash" : ""}`} key={flash}>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[0.66rem] font-bold uppercase tracking-[0.14em] text-[#00e5ff]">
+        <span className="text-[0.66rem] font-bold uppercase tracking-[0.14em] text-[#64d2ff]">
           {live.demo ? "Demo · " : ""}
           {data?.league ?? match.league ?? "Matchday"}
         </span>

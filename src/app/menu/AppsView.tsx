@@ -23,7 +23,7 @@ export function AppsView() {
         </div>
         <button
           onClick={() => setEditing((e) => !e)}
-          className={`flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-all active:scale-95 ${editing ? "bg-accent text-black" : "bg-surface-2 text-muted hover:text-ink"}`}
+          className={`flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-all active:scale-95 ${editing ? "bg-accent text-white" : "bg-surface-2 text-muted hover:text-ink"}`}
         >
           {editing ? <Check size={15} /> : <Pencil size={14} />} {editing ? "Done" : "Pins"}
         </button>

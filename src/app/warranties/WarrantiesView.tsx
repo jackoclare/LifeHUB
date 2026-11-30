@@ -17,7 +17,7 @@ const nice = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("en
 
 function Chip({ label, iso, icon }: { label: string; iso: string; icon: React.ReactNode }) {
   const d = until(iso);
-  const colour = d < 0 ? "var(--text-faint)" : d <= 7 ? "#ff6b61" : d <= 30 ? "#ffb020" : "#00f5a0";
+  const colour = d < 0 ? "var(--text-faint)" : d <= 7 ? "#ff6b61" : d <= 30 ? "#ffb020" : "#30d158";
   return (
     <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.7rem] font-bold" style={{ color: colour, boxShadow: `inset 0 0 0 1px ${colour}` }}>
       {icon} {label} {d < 0 ? "ended" : d === 0 ? "ends today" : `${d}d`} · {nice(iso)}

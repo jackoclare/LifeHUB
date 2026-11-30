@@ -125,7 +125,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 if (t.href === "#search") {
                   return (
                     <li key={t.href} className="relative grid place-items-center">
-                      <button onClick={() => openSearch()} aria-label="Search LifeHub" className="search-orb grid size-[3.25rem] place-items-center rounded-full text-black active:scale-90">
+                      <button onClick={() => openSearch()} aria-label="Search LifeHub" className="search-orb grid size-[3.25rem] place-items-center rounded-full text-white active:scale-90">
                         <Icon size={23} strokeWidth={2.6} />
                       </button>
                     </li>
@@ -172,7 +172,7 @@ function Sidebar({ pathname }: { pathname: string }) {
       <Link href="/" className="mb-5 flex items-center gap-2.5 px-2.5">
         <Logo />
         <span className="text-lg font-bold tracking-tight">
-          Life<span className="text-neon">Hub</span>
+          Life<span className="text-accent">Hub</span>
         </span>
       </Link>
 
@@ -278,10 +278,14 @@ function NavItem({ s, active, small }: { s: Section; active: boolean; small?: bo
   );
 }
 
-function Logo() {
+const LOGO_COLS = ["#FF453A", "#FF9F0A", "#FFD60A", "#30D158", "#FFFFFF", "#64D2FF", "#0A84FF", "#5E5CE6", "#BF5AF2"];
+export function Logo({ size = 32 }: { size?: number }) {
   return (
-    <span aria-hidden className="brand-logo grid size-8 place-items-center rounded-[0.6rem] text-[0.95rem] font-extrabold text-white shadow-[0_6px_16px_-6px_#0a84ff]" style={{ background: "linear-gradient(160deg, #0a84ff, #5e5ce6)" }}>
-      L
-    </span>
+    <svg aria-hidden width={size} height={size} viewBox="0 0 32 32" className="shrink-0">
+      <rect width="32" height="32" rx="8" fill="#2c2c2e" />
+      {LOGO_COLS.map((c, i) => (
+        <rect key={c} x={6.5 + (i % 3) * 6.75} y={6.5 + Math.floor(i / 3) * 6.75} width="5.5" height="5.5" rx="1.4" fill={c} />
+      ))}
+    </svg>
   );
 }

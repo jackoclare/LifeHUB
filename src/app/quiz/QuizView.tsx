@@ -39,7 +39,7 @@ export function QuizView() {
   if (!fresh) {
     return (
       <div className="card flex flex-col items-center gap-3 p-8 text-center">
-        {busy ? <Loader2 className="animate-spin text-[#00e5ff]" /> : <Brain className="text-[#b15cff]" />}
+        {busy ? <Loader2 className="animate-spin text-[#64d2ff]" /> : <Brain className="text-[#bf5af2]" />}
         <p className="text-sm text-muted">{busy ? "Writing today's questions…" : err ?? ""}</p>
         {err && (
           <button className="btn btn-primary" onClick={load}>
@@ -78,7 +78,7 @@ export function QuizView() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      <section className="neon-panel flex items-center gap-4 rounded-[1.9rem] p-5" style={{ "--tile": "#b15cff" } as React.CSSProperties}>
+      <section className="neon-panel flex items-center gap-4 rounded-[1.9rem] p-5" style={{ "--tile": "#bf5af2" } as React.CSSProperties}>
         <Mascot mood={finished ? (score >= 4 ? "party" : score <= 1 ? "gutted" : "happy") : "happy"} size={64} />
         <div className="flex-1">
           <p className="neon-number font-display text-3xl font-bold tabular-nums">
@@ -100,7 +100,7 @@ export function QuizView() {
         const p = fresh.picks[qi];
         return (
           <section key={qi} className="card p-4">
-            <p className="text-[0.66rem] font-bold uppercase tracking-[0.14em] text-[#b15cff]">
+            <p className="text-[0.66rem] font-bold uppercase tracking-[0.14em] text-[#bf5af2]">
               Q{qi + 1} · {q.topic}
             </p>
             <p className="mt-1 font-display text-lg font-semibold leading-snug">{q.q}</p>

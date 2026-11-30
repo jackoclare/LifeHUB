@@ -106,6 +106,31 @@ Deno.serve(async (req) => {
     lines.push(`⚽ ${best.label} · ${n === 0 ? `today ${ukTime(best.when)}` : n === 1 ? `tomorrow ${ukTime(best.when)}` : `${dayName(d, today)} ${ukTime(best.when)}`}`);
   }
 
+  // Bins: the next collection, if it's within 3 days ("out tonight" the day before)
+  const binSetup = (settings.data?.prefs as { bins?: { bins?: { name: string; every: number; anchor: string }[] } } | undefined)?.bins;
+  const binList = binSetup?.bins ?? [];
+  if (binList.length) {
+    const DAY = 86400e3;
+    const P = (s: string) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+    const nextFor = (b: { every: number; anchor: string }) => {
+      const a = P(b.anchor), f = P(today), step = b.every * 7 * DAY;
+      return f <= a ? a - Math.floor((a - f) / step) * step : a + Math.ceil((f - a) / step) * step;
+    };
+    let soonest = Infinity;
+    let names: string[] = [];
+    for (const b of binList) {
+      if (!b?.anchor || !b?.every) continue;
+      const t = nextFor(b);
+      if (t < soonest) [soonest, names] = [t, [b.name]];
+      else if (t === soonest) names.push(b.name);
+    }
+    if (Number.isFinite(soonest)) {
+      const d = new Date(soonest).toISOString().slice(0, 10);
+      const n = daysBetween(today, d);
+      if (n <= 3) lines.push(`🗑️ ${names.join(" + ")} ${n === 0 ? "today" : n === 1 ? "tomorrow — out tonight" : dayName(d, today)}`);
+    }
+  }
+
   // Activity
   const h = health.data;
   if (h && (h.steps || h.active_kcal)) lines.push(`👟 ${h.steps != null ? `${Number(h.steps).toLocaleString("en-GB")} steps` : ""}${h.steps != null && h.active_kcal != null ? " · " : ""}${h.active_kcal != null ? `${h.active_kcal} kcal` : ""}`);

@@ -10,10 +10,10 @@ const VILLA = "362";
 const BASE = "https://site.api.espn.com/apis";
 
 type Comp = { homeAway: "home" | "away"; team: { id: string; displayName: string; shortDisplayName?: string; logo?: string; logos?: { href: string }[] }; score?: { displayValue?: string } | string; winner?: boolean };
-type Ev = { date: string; competitions: { competitors: Comp[]; status: { type: { name: string; completed?: boolean } }; venue?: { fullName?: string } }[]; season?: { slug?: string }; league?: { name?: string } };
+type Ev = { id: string; date: string; competitions: { competitors: Comp[]; status: { type: { name: string; completed?: boolean } }; venue?: { fullName?: string } }[]; season?: { slug?: string }; league?: { name?: string } };
 
 export type TableRow = { rank: number; id: string; team: string; short: string; logo: string | null; p: number; w: number; d: number; l: number; gd: number; pts: number };
-export type VillaGame = { date: string; opp: string; oppLogo: string | null; home: boolean; us: number | null; them: number | null; res: "W" | "D" | "L" | null; venue: string | null; comp: string | null };
+export type VillaGame = { id: string; date: string; opp: string; oppLogo: string | null; home: boolean; us: number | null; them: number | null; res: "W" | "D" | "L" | null; venue: string | null; comp: string | null };
 export type VillaData = { table: TableRow[]; villa: TableRow | null; form: VillaGame[]; next: VillaGame[]; season: string | null; error?: string };
 
 const logoOf = (t: Comp["team"]) => t.logo ?? t.logos?.[0]?.href ?? null;
@@ -33,6 +33,7 @@ function toGame(e: Ev): VillaGame | null {
   const b = scoreOf(them);
   const done = c.status?.type?.completed || c.status?.type?.name === "STATUS_FULL_TIME";
   return {
+    id: String(e.id),
     date: e.date,
     opp: them.team.shortDisplayName ?? them.team.displayName,
     oppLogo: logoOf(them.team),

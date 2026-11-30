@@ -5,6 +5,7 @@ import { ChevronDown, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 import { readCache, writeCache } from "@/lib/cache";
 import type { TableRow, VillaData, VillaGame } from "@/app/api/villa/route";
+import { MatchPreview } from "./MatchPreview";
 
 const VILLA_ID = "362";
 const ord = (n: number) => `${n}${["th", "st", "nd", "rd"][n % 100 >= 11 && n % 100 <= 13 ? 0 : n % 10 < 4 ? n % 10 : 0]}`;
@@ -97,6 +98,7 @@ export function VillaHub() {
                   {countdown(nextGame.date)}
                 </span>
               </div>
+              <MatchPreview game={nextGame} table={d.table} form={d.form} />
               {d.next.length > 1 && (
                 <ul className="mt-2 space-y-1 px-1 text-xs text-muted">
                   {d.next.slice(1).map((g) => (

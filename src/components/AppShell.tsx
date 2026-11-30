@@ -278,11 +278,12 @@ function NavItem({ s, active, small }: { s: Section; active: boolean; small?: bo
   );
 }
 
-const LOGO_COLS = ["#FF453A", "#FF9F0A", "#FFD60A", "#30D158", "#FFFFFF", "#64D2FF", "#0A84FF", "#5E5CE6", "#BF5AF2"];
+// Villa claret & sky blue (Jack picked this on 30 Nov)
+const LOGO_COLS = ["#95BFE5", "#95BFE5", "#95BFE5", "#95BFE5", "#FFFFFF", "#95BFE5", "#95BFE5", "#95BFE5", "#95BFE5"];
 export function Logo({ size = 32 }: { size?: number }) {
   return (
     <svg aria-hidden width={size} height={size} viewBox="0 0 32 32" className="shrink-0">
-      <rect width="32" height="32" rx="8" fill="#2c2c2e" />
+      <rect width="32" height="32" rx="8" fill="#670E36" />
       {LOGO_COLS.map((c, i) => (
         <rect key={c} x={6.5 + (i % 3) * 6.75} y={6.5 + Math.floor(i / 3) * 6.75} width="5.5" height="5.5" rx="1.4" fill={c} />
       ))}

@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   applicationName: "LifeHub",
   appleWebApp: { capable: true, title: "LifeHub", statusBarStyle: "black-translucent" },
   icons: {
-    icon: [{ url: "/icons/icon-192.png?v=grid", sizes: "192x192", type: "image/png" }],
-    apple: [{ url: "/icons/apple-touch-icon.png?v=grid", sizes: "180x180" }],
+    icon: [{ url: "/icons/icon-192.png?v=villa", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/icons/apple-touch-icon.png?v=villa", sizes: "180x180" }],
   },
   formatDetection: { telephone: false },
   robots: { index: false, follow: false }, // private app — keep out of Google

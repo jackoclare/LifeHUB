@@ -251,7 +251,7 @@ function TableSheet({ league, onClose }: { league: League | null; onClose: () =>
         ) : (
           <ol className="space-y-0.5">
             {leaders[view].map((p, i) => (
-              <li key={p.name + i} className={`flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm ${/aston villa/i.test(p.team) ? "villa-row font-semibold" : has(p.team) ? "font-semibold" : ""}`}>
+              <li key={p.name + i} className={`flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm ${/aston villa/i.test(p.team) ? "bg-[#670E36]/30 font-semibold" : has(p.team) ? "font-semibold" : ""}`}>
                 <span className="w-5 shrink-0 text-right tabular-nums text-faint">{i + 1}</span>
                 {p.logo ? (
                   // eslint-disable-next-line @next/next/no-img-element

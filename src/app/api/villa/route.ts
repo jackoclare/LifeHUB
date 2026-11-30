@@ -14,7 +14,7 @@ type Ev = { id: string; date: string; competitions: { competitors: Comp[]; statu
 
 export type TableRow = { rank: number; id: string; team: string; short: string; logo: string | null; p: number; w: number; d: number; l: number; gd: number; pts: number };
 export type VillaGame = { id: string; date: string; opp: string; oppLogo: string | null; home: boolean; us: number | null; them: number | null; res: "W" | "D" | "L" | null; venue: string | null; comp: string | null };
-export type VillaData = { table: TableRow[]; villa: TableRow | null; form: VillaGame[]; next: VillaGame[]; season: string | null; error?: string };
+export type VillaData = { table: TableRow[]; villa: TableRow | null; form: VillaGame[]; next: VillaGame[]; season: string | null; results?: VillaGame[]; error?: string };
 
 const logoOf = (t: Comp["team"]) => t.logo ?? t.logos?.[0]?.href ?? null;
 const scoreOf = (c: Comp) => {
@@ -76,18 +76,18 @@ export async function GET() {
         pts: stat(e, "points"),
       }))
       .sort((a, b) => a.rank - b.rank);
-    const form = (past.events ?? [])
+    const results = (past.events ?? [])
       .map(toGame)
       .filter((g): g is VillaGame => !!g && g.res !== null)
-      .sort((a, b) => b.date.localeCompare(a.date))
-      .slice(0, 5);
+      .sort((a, b) => b.date.localeCompare(a.date));
+    const form = results.slice(0, 5);
     const now = Date.now();
     const next = (future.events ?? [])
       .map(toGame)
       .filter((g): g is VillaGame => !!g && new Date(g.date).getTime() > now - 3 * 3600e3)
       .sort((a, b) => a.date.localeCompare(b.date))
       .slice(0, 3);
-    const body: VillaData = { table, villa: table.find((t) => t.id === VILLA) ?? null, form, next, season: s?.seasonDisplayName ?? null };
+    const body: VillaData = { table, villa: table.find((t) => t.id === VILLA) ?? null, form, next, season: s?.seasonDisplayName ?? null, results };
     return NextResponse.json(body, { headers: { "Cache-Control": "public, s-maxage=600, stale-while-revalidate=300" } });
   } catch (e) {
     const body: VillaData = { table: [], villa: null, form: [], next: [], season: null, error: e instanceof Error ? e.message : "Couldn't load" };

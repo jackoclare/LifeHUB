@@ -27,7 +27,7 @@ import {
   TrainFront,
   CircleParking,
   Ticket,
-  type LucideIcon, Map as MapIcon, Sparkles as SparklesIcon, Bell, Car, FolderLock, Compass, Wallet, ChefHat, Hammer as HomeIcon, LayoutGrid, Search, Presentation, Smartphone } from "lucide-react";
+  type LucideIcon, Map as MapIcon, Sparkles as SparklesIcon, Bell, Car, FolderLock, Compass, Wallet, ChefHat, Hammer as HomeIcon, LayoutGrid, Search, Presentation, Smartphone, CalendarHeart } from "lucide-react";
 
 export type Section = {
   href: string;
@@ -66,6 +66,7 @@ export const sections: Section[] = [
   { href: "/packing", label: "Packing lists", short: "Packing", icon: Luggage, color: "var(--c-travel)", phase: 3, group: "Out & about", blurb: "Tell it where and how long — it builds a checklist from the weather there.", keywords: "suitcase trip checklist holiday" },
   { href: "/travel", label: "Travel", icon: Plane, color: "var(--c-travel)", phase: 3, group: "Out & about", blurb: "Destinations map, weather and one-tap flight, hotel and holiday searches.", keywords: "flights holidays hotels abroad" },
   { href: "/ai", label: "AI assistant", short: "AI", icon: SparklesIcon, color: "var(--accent)", phase: 3, group: "Today", blurb: "Talk to it like a mate — it adds things to your calendar, shopping, meals and more, or answers anything.", keywords: "chat ask voice talk assistant helper siri hey siri" },
+  { href: "/recap", label: "Monthly recap", short: "Recap", icon: CalendarHeart, color: "#ff9f0a", phase: 6, group: "Today", blurb: "Your month in LifeHub — Villa, habits, walks and plans. Shareable.", keywords: "wrapped month review summary stats" },
   { href: "/map", label: "Map", icon: MapIcon, color: "var(--c-discover)", phase: 3, group: "Out & about", blurb: "One big map: fuel prices, holidays abroad, saved places and sat-nav follow-me.", keywords: "sat nav navigation directions places" },
   { href: "/car", label: "Car", icon: Car, color: "var(--c-travel)", phase: 3, group: "Car", blurb: "Your vehicles, MOT, tax, insurance and running costs.", keywords: "mot tax insurance vehicle service" },
   { href: "/parking", label: "Parking timer", short: "Parking", icon: CircleParking, color: "var(--c-discover)", phase: 3, group: "Car", blurb: "Tap when you park — a countdown, a warning before it runs out, and the way back to the car.", keywords: "timer meter park" },
@@ -113,7 +114,7 @@ export const hubs: { id: Hub; icon: LucideIcon; color: string; tagline: string }
   { id: "Sport & TV", icon: Trophy, color: "var(--c-sport)", tagline: "Villa, scores, quiz and telly" },
   { id: "Health", icon: Dumbbell, color: "var(--c-health)", tagline: "Activity, food and habits" },
 ];
-const HUB_ORDER = ["/", "/calendar", "/alerts", "/ai", "/bills", "/deals", "/wishlist", "/warranties", "/shopping", "/meals", "/parcels", "/home", "/bins", "/birthdays", "/documents", "/mail", "/rent", "/car", "/fuel", "/parking", "/weather", "/map", "/explore", "/whatson", "/trains", "/travel", "/packing", "/sport", "/quiz", "/tv", "/news", "/health", "/move", "/habits", "/showcase", "/widget", "/settings"];
+const HUB_ORDER = ["/", "/calendar", "/alerts", "/ai", "/recap", "/bills", "/deals", "/wishlist", "/warranties", "/shopping", "/meals", "/parcels", "/home", "/bins", "/birthdays", "/documents", "/mail", "/rent", "/car", "/fuel", "/parking", "/weather", "/map", "/explore", "/whatson", "/trains", "/travel", "/packing", "/sport", "/quiz", "/tv", "/news", "/health", "/move", "/habits", "/showcase", "/widget", "/settings"];
 export const hubSections = (hub: Hub) => sections.filter((s) => s.group === hub).sort((a, b) => HUB_ORDER.indexOf(a.href) - HUB_ORDER.indexOf(b.href));
 
 /** Forgiving search across every page: name, hub, blurb and keywords. Best matches first. */

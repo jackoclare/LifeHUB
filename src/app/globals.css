@@ -2924,3 +2924,9 @@ html[data-theme="dark"] .fb-item:hover {
     var(--surface);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 28%, transparent), 0 16px 36px -24px rgb(0 0 0 / 0.85);
 }
+
+/* ---------- Monthly recap (30 Nov) ---------- */
+.recap-hero {
+  background: linear-gradient(135deg, #670e36 0%, #8a1d4c 45%, #3d5f80 120%);
+  box-shadow: 0 20px 44px -26px rgb(103 14 54 / 0.9);
+}

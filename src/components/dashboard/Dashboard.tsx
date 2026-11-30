@@ -28,6 +28,7 @@ import { PillTabs } from "@/components/kit";
 import { FootballNews } from "./FootballNews";
 import { VillaHub } from "./VillaHub";
 import { PhoneSetup } from "./PhoneSetup";
+import { RecapBanner } from "./RecapBanner";
 
 function greeting(h: number) {
   if (h < 12) return "Good morning";
@@ -60,6 +61,7 @@ export function Dashboard() {
       {!editing && <QuickActions />}
       {!editing && <DailyBriefing events={events} />}
       {!editing && <PhoneSetup />}
+      {!editing && <RecapBanner />}
       {!editing && <VillaHub />}
       {!editing && <FootballNews />}
       {!editing && (

@@ -2930,3 +2930,43 @@ html[data-theme="dark"] .fb-item:hover {
   background: linear-gradient(135deg, #670e36 0%, #8a1d4c 45%, #3d5f80 120%);
   box-shadow: 0 20px 44px -26px rgb(103 14 54 / 0.9);
 }
+
+/* =====================================================================
+   CALM COLOUR (30 Nov) — Jack: "not so much colour". Every section uses
+   the same quiet grey; one blue accent for buttons; red only for alerts.
+   Villa claret stays on the Villa card + logo. Bin colours (his data) stay.
+   ===================================================================== */
+[data-theme="dark"] {
+  --c-money: #48484a;
+  --c-travel: #48484a;
+  --c-sport: #48484a;
+  --c-health: #48484a;
+  --c-shop: #48484a;
+  --c-discover: #48484a;
+  --c-tv: #48484a;
+  --c-news: #48484a;
+}
+[data-theme="light"] {
+  --c-money: #8e8e93;
+  --c-travel: #8e8e93;
+  --c-sport: #8e8e93;
+  --c-health: #8e8e93;
+  --c-shop: #8e8e93;
+  --c-discover: #8e8e93;
+  --c-tv: #8e8e93;
+  --c-news: #8e8e93;
+}
+/* Small coloured glyphs (palette rows, quick actions, list icons) → soft white/grey instead of grey-on-grey */
+html[data-theme="dark"] .quick-tile svg,
+html[data-theme="dark"] .side-small-icon,
+html[data-theme="dark"] .palette-icon svg,
+html[data-theme="dark"] .hub-drop svg[style] {
+  color: rgb(235 235 245 / 0.85) !important;
+}
+html[data-theme="dark"] .app-icon-v2,
+html[data-theme="dark"] .app-icon {
+  background: #3a3a3c !important;
+}
+html[data-theme="dark"] .side-link-on::before {
+  background: var(--accent);
+}

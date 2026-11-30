@@ -45,14 +45,14 @@ export type Section = {
 
 export const sections: Section[] = [
   { href: "/", label: "Home", short: "Home", icon: House, color: "var(--accent)", phase: 1, group: "Today", blurb: "Your day at a glance.", keywords: "home dashboard start" },
-  { href: "/alerts", label: "Alerts", icon: Bell, color: "#ff3b30", phase: 6, group: "Today", blurb: "Everything that needs your attention, in one place.", keywords: "notifications warnings due overdue" },
+  { href: "/alerts", label: "Alerts", icon: Bell, color: "var(--c-news)", phase: 6, group: "Today", blurb: "Everything that needs your attention, in one place.", keywords: "notifications warnings due overdue" },
   { href: "/calendar", label: "Calendar", icon: CalendarDays, color: "var(--c-travel)", phase: 1, group: "Today", blurb: "Bills, matches, trips and reminders in one calendar.", keywords: "diary events schedule dates plan" },
 
   { href: "/bills", label: "Bills", icon: ReceiptPoundSterling, color: "var(--c-money)", phase: 2, group: "Money", blurb: "Track bills, due dates and monthly spending.", keywords: "direct debit payments due subscriptions" },
   { href: "/shopping", label: "Shopping list", short: "Shopping", icon: ShoppingBasket, color: "var(--c-shop)", phase: 2, group: "Food & shopping", blurb: "Supermarket lists you can tick off as you go.", keywords: "groceries supermarket list tesco aldi" },
   { href: "/meals", label: "Meal planner", short: "Meals", icon: ChefHat, color: "var(--c-shop)", phase: 3, group: "Food & shopping", blurb: "Plan the week's meals and send the ingredients to your shopping list.", keywords: "dinner recipes food cooking week" },
   { href: "/home", label: "Household", icon: HomeIcon, color: "var(--c-money)", phase: 3, group: "Home", blurb: "Cleaning rota, maintenance and garden jobs that come back round.", keywords: "cleaning chores jobs rota garden maintenance" },
-  { href: "/mail", label: "Email", icon: Mail, color: "#6001d2", phase: 3, group: "Home", blurb: "Your Yahoo inbox, rental alerts and important mail at a glance.", keywords: "inbox yahoo messages" },
+  { href: "/mail", label: "Email", icon: Mail, color: "var(--c-news)", phase: 3, group: "Home", blurb: "Your Yahoo inbox, rental alerts and important mail at a glance.", keywords: "inbox yahoo messages" },
   { href: "/bins", label: "Bin day", short: "Bins", icon: BinIcon, color: "var(--c-money)", phase: 3, group: "Home", blurb: "Which bins go out this week — and a nudge the night before.", keywords: "rubbish recycling collection" },
   { href: "/birthdays", label: "Birthdays", icon: Cake, color: "var(--c-shop)", phase: 3, group: "Home", blurb: "Never miss one: countdowns, ages, gift ideas and reminders.", keywords: "presents gifts friends family" },
   { href: "/warranties", label: "Warranties & returns", short: "Warranties", icon: ReceiptText, color: "var(--c-tv)", phase: 3, group: "Money", blurb: "Return windows and warranties, with a reminder before they run out.", keywords: "returns receipts refund guarantee" },
@@ -66,7 +66,7 @@ export const sections: Section[] = [
   { href: "/packing", label: "Packing lists", short: "Packing", icon: Luggage, color: "var(--c-travel)", phase: 3, group: "Out & about", blurb: "Tell it where and how long — it builds a checklist from the weather there.", keywords: "suitcase trip checklist holiday" },
   { href: "/travel", label: "Travel", icon: Plane, color: "var(--c-travel)", phase: 3, group: "Out & about", blurb: "Destinations map, weather and one-tap flight, hotel and holiday searches.", keywords: "flights holidays hotels abroad" },
   { href: "/ai", label: "AI assistant", short: "AI", icon: SparklesIcon, color: "var(--accent)", phase: 3, group: "Today", blurb: "Talk to it like a mate — it adds things to your calendar, shopping, meals and more, or answers anything.", keywords: "chat ask voice talk assistant helper siri hey siri" },
-  { href: "/recap", label: "Monthly recap", short: "Recap", icon: CalendarHeart, color: "#ff9f0a", phase: 6, group: "Today", blurb: "Your month in LifeHub — Villa, habits, walks and plans. Shareable.", keywords: "wrapped month review summary stats" },
+  { href: "/recap", label: "Monthly recap", short: "Recap", icon: CalendarHeart, color: "var(--c-news)", phase: 6, group: "Today", blurb: "Your month in LifeHub — Villa, habits, walks and plans. Shareable.", keywords: "wrapped month review summary stats" },
   { href: "/map", label: "Map", icon: MapIcon, color: "var(--c-discover)", phase: 3, group: "Out & about", blurb: "One big map: fuel prices, holidays abroad, saved places and sat-nav follow-me.", keywords: "sat nav navigation directions places" },
   { href: "/car", label: "Car", icon: Car, color: "var(--c-travel)", phase: 3, group: "Car", blurb: "Your vehicles, MOT, tax, insurance and running costs.", keywords: "mot tax insurance vehicle service" },
   { href: "/parking", label: "Parking timer", short: "Parking", icon: CircleParking, color: "var(--c-discover)", phase: 3, group: "Car", blurb: "Tap when you park — a countdown, a warning before it runs out, and the way back to the car.", keywords: "timer meter park" },

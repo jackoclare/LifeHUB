@@ -111,7 +111,14 @@ export function MapView({
       cancelled = true;
       obs.disconnect();
       if (watchId.current != null) navigator.geolocation?.clearWatch(watchId.current);
-      map.current?.remove();
+      // Stop any pan/zoom animation first — removing mid-animation threw "_leaflet_pos" on iPhone (Sentry LIFEHUB-2)
+      try {
+        map.current?.stop();
+        map.current?.off();
+        map.current?.remove();
+      } catch {
+        /* already gone */
+      }
       map.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -193,13 +200,21 @@ export function MapView({
   }, [points, selectedId, me]);
 
   useEffect(() => {
-    map.current?.setView([center.lat, center.lon], map.current.getZoom() || zoom, { animate: true });
+    try {
+      map.current?.setView([center.lat, center.lon], map.current.getZoom() || zoom, { animate: true });
+    } catch {
+      /* map was closed mid-move */
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [center.lat, center.lon]);
 
   // Follow zoom changes from the page (e.g. jumping to your location or to "Holidays abroad")
   useEffect(() => {
-    if (map.current && map.current.getZoom() !== zoom) map.current.setView([center.lat, center.lon], zoom, { animate: true });
+    try {
+      if (map.current && map.current.getZoom() !== zoom) map.current.setView([center.lat, center.lon], zoom, { animate: true });
+    } catch {
+      /* map was closed mid-move */
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zoom]);
 
@@ -216,7 +231,11 @@ export function MapView({
     const icon = leaflet.divIcon({ className: "", html, iconSize: [44, 44], iconAnchor: [22, 22] });
     if (!navMarker.current) navMarker.current = leaflet.marker([lat, lon], { icon, interactive: false, zIndexOffset: 2000 }).addTo(m);
     else navMarker.current.setLatLng([lat, lon]).setIcon(icon);
-    if (followRef.current) m.setView([lat, lon], Math.max(m.getZoom(), accuracy && accuracy > 200 ? 14 : 16), { animate: true });
+    try {
+      if (followRef.current) m.setView([lat, lon], Math.max(m.getZoom(), accuracy && accuracy > 200 ? 14 : 16), { animate: true });
+    } catch {
+      /* map was closed mid-move */
+    }
   }
 
   function startFollow() {

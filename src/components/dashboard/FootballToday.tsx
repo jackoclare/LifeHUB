@@ -5,8 +5,7 @@ import { ArrowUpRight, Goal } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { LeagueDay } from "@/app/api/scores/route";
 
-/** Home card: today's big games (Premier League, Championship, cups, Europe) with live scores. Hidden on blank days. */
-const CODES = "eng.1,uefa.champions,uefa.europa,uefa.europa.conf,eng.fa,eng.league_cup,eng.2";
+/** Home card: today's games across every league (live first, then English leagues first) with live scores. Hidden on blank days. */
 const TZ = "Europe/London";
 
 export function FootballToday() {
@@ -15,7 +14,7 @@ export function FootballToday() {
     let alive = true;
     const date = new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date());
     const load = () =>
-      fetch(`/api/scores?date=${date}&leagues=${CODES}`)
+      fetch(`/api/scores?date=${date}`)
         .then((r) => r.json())
         .then((j: { leagues?: LeagueDay[] }) => alive && setDays(j.leagues ?? []))
         .catch(() => alive && setDays([]));
@@ -30,7 +29,7 @@ export function FootballToday() {
   if (!days?.length) return null;
   const rows = days.flatMap((l) => l.matches.map((m) => ({ ...m, league: l.name })));
   const order = { in: 0, pre: 1, post: 2 } as const;
-  rows.sort((a, b) => order[a.state] - order[b.state] || a.ko.localeCompare(b.ko));
+  rows.sort((a, b) => order[a.state] - order[b.state]);
   const shown = rows.slice(0, 6);
   const live = rows.filter((m) => m.state === "in").length;
 

@@ -1,14 +1,6 @@
-import { PageHeader } from "@/components/PageHeader";
-import { findSection } from "@/lib/nav";
-import { MoneyView } from "./MoneyView";
+import { redirect } from "next/navigation";
 
-export const metadata = { title: "Money" };
-
+/** The Money page (bank statements, income, savings) was removed on 30 Nov — LifeHub keeps bills only. */
 export default function Page() {
-  return (
-    <>
-      <PageHeader section={findSection("/money")} />
-      <MoneyView />
-    </>
-  );
+  redirect("/bills");
 }

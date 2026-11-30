@@ -243,7 +243,7 @@ function HeroWeather() {
 const ACTIONS: { label: string; href?: string; assistant?: boolean; icon: LucideIcon; from: string; to: string }[] = [
   { label: "Add event", href: "/calendar", icon: CalendarPlus, from: "#4f8cff", to: "#2f5bff" },
   { label: "Shopping", href: "/shopping", icon: ShoppingCart, from: "#ffb341", to: "#ff7a1a" },
-  { label: "Money", href: "/money", icon: PoundSterling, from: "#3ddc84", to: "#16a34a" },
+  { label: "Bills", href: "/bills", icon: PoundSterling, from: "#3ddc84", to: "#16a34a" },
   { label: "Ask AI", assistant: true, icon: Sparkles, from: "#c084fc", to: "#7c3aed" },
   { label: "Fuel", href: "/fuel", icon: Fuel, from: "#34d3c8", to: "#0e9f9a" },
   { label: "Map", href: "/map", icon: MapIcon, from: "#60a5fa", to: "#0ea5e9" },

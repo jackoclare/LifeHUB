@@ -48,7 +48,6 @@ export const sections: Section[] = [
   { href: "/alerts", label: "Alerts", icon: Bell, color: "#ff3b30", phase: 6, group: "Today", blurb: "Everything that needs your attention, in one place.", keywords: "notifications warnings due overdue" },
   { href: "/calendar", label: "Calendar", icon: CalendarDays, color: "var(--c-travel)", phase: 1, group: "Today", blurb: "Bills, matches, trips and reminders in one calendar.", keywords: "diary events schedule dates plan" },
 
-  { href: "/money", label: "Money", icon: Wallet, color: "var(--c-money)", phase: 2, group: "Money", blurb: "Income vs bills, savings goals and repayment calculators.", keywords: "budget income savings bank pockit spending" },
   { href: "/bills", label: "Bills", icon: ReceiptPoundSterling, color: "var(--c-money)", phase: 2, group: "Money", blurb: "Track bills, due dates and monthly spending.", keywords: "direct debit payments due subscriptions" },
   { href: "/shopping", label: "Shopping list", short: "Shopping", icon: ShoppingBasket, color: "var(--c-shop)", phase: 2, group: "Food & shopping", blurb: "Supermarket lists you can tick off as you go.", keywords: "groceries supermarket list tesco aldi" },
   { href: "/meals", label: "Meal planner", short: "Meals", icon: ChefHat, color: "var(--c-shop)", phase: 3, group: "Food & shopping", blurb: "Plan the week's meals and send the ingredients to your shopping list.", keywords: "dinner recipes food cooking week" },
@@ -105,7 +104,7 @@ export type Hub = (typeof groups)[number];
 /** Hubs bunch related sections together; each hub page shows tabs for its sections. */
 export const hubs: { id: Hub; icon: LucideIcon; color: string; tagline: string }[] = [
   { id: "Today", icon: SparklesIcon, color: "var(--accent)", tagline: "Your day, alerts and the assistant" },
-  { id: "Money", icon: Wallet, color: "var(--c-money)", tagline: "Bills, savings, deals and returns" },
+  { id: "Money", icon: Wallet, color: "var(--c-money)", tagline: "Bills, deals and returns" },
   { id: "Food & shopping", icon: ChefHat, color: "var(--c-shop)", tagline: "Lists, meals and parcels" },
   { id: "Home", icon: HomeIcon, color: "var(--c-travel)", tagline: "Jobs, bins, birthdays and paperwork" },
   { id: "Car", icon: Car, color: "var(--c-discover)", tagline: "MOT, fuel and parking" },
@@ -113,7 +112,7 @@ export const hubs: { id: Hub; icon: LucideIcon; color: string; tagline: string }
   { id: "Sport & TV", icon: Trophy, color: "var(--c-sport)", tagline: "Villa, scores, quiz and telly" },
   { id: "Health", icon: Dumbbell, color: "var(--c-health)", tagline: "Activity, food and habits" },
 ];
-const HUB_ORDER = ["/", "/calendar", "/alerts", "/ai", "/money", "/bills", "/deals", "/wishlist", "/warranties", "/shopping", "/meals", "/parcels", "/home", "/bins", "/birthdays", "/documents", "/mail", "/rent", "/car", "/fuel", "/parking", "/weather", "/map", "/explore", "/whatson", "/trains", "/travel", "/packing", "/sport", "/quiz", "/tv", "/news", "/health", "/move", "/habits", "/showcase", "/settings"];
+const HUB_ORDER = ["/", "/calendar", "/alerts", "/ai", "/bills", "/deals", "/wishlist", "/warranties", "/shopping", "/meals", "/parcels", "/home", "/bins", "/birthdays", "/documents", "/mail", "/rent", "/car", "/fuel", "/parking", "/weather", "/map", "/explore", "/whatson", "/trains", "/travel", "/packing", "/sport", "/quiz", "/tv", "/news", "/health", "/move", "/habits", "/showcase", "/settings"];
 export const hubSections = (hub: Hub) => sections.filter((s) => s.group === hub).sort((a, b) => HUB_ORDER.indexOf(a.href) - HUB_ORDER.indexOf(b.href));
 
 /** Forgiving search across every page: name, hub, blurb and keywords. Best matches first. */

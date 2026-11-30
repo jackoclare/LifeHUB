@@ -27,6 +27,7 @@ import { FILTER_CARDS, HOME_FILTERS, HomeHero, QuickActions, useSpotlight, type 
 import { PillTabs } from "@/components/kit";
 import { FootballNews } from "./FootballNews";
 import { VillaHub } from "./VillaHub";
+import { PhoneSetup } from "./PhoneSetup";
 
 function greeting(h: number) {
   if (h < 12) return "Good morning";
@@ -58,6 +59,7 @@ export function Dashboard() {
       <HomeHero now={now} events={events} editing={editing} onToggleEdit={() => setEditing((e) => !e)} />
       {!editing && <QuickActions />}
       {!editing && <DailyBriefing events={events} />}
+      {!editing && <PhoneSetup />}
       {!editing && <VillaHub />}
       {!editing && <FootballNews />}
       {!editing && (

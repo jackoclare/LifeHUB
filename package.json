@@ -2,7 +2,7 @@
   "name": "mylife-hub",
   "version": "0.1.0",
   "private": true,
-  "description": "MyLife Hub — Jack's personal all-in-one app (iPhone-first, works on desktop).",
+  "description": "MyLife Hub \u2014 Jack's personal all-in-one app (iPhone-first, works on desktop).",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@sentry/nextjs": "^11.21.0",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.75.0",
     "leaflet": "^1.9.4",

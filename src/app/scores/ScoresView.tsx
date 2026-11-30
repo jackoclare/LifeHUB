@@ -6,6 +6,7 @@ import { Sheet } from "@/components/ui";
 import type { LeagueDay, Match } from "@/app/api/scores/route";
 import type { Standing } from "@/app/api/standings/route";
 import type { MatchDetail } from "@/app/api/match/route";
+import type { Leader } from "@/app/api/leaders/route";
 import { LEAGUES, leagueByCode, type League } from "@/lib/leagues";
 import { useMyTeams } from "@/lib/myTeams";
 
@@ -156,7 +157,7 @@ export function ScoresView() {
                   </button>
                   {lg && lg.group !== "Cups" && (
                     <button onClick={() => setTable(lg)} className="flex h-8 items-center gap-1 rounded-full bg-surface-2 px-3 text-xs font-semibold text-muted">
-                      <ListOrdered size={13} /> Table
+                      <ListOrdered size={13} /> Table & scorers
                     </button>
                   )}
                 </div>
@@ -214,6 +215,17 @@ function Team({ s, done, star }: { s: Match["home"]; done: boolean; star?: boole
 function TableSheet({ league, onClose }: { league: League | null; onClose: () => void }) {
   const { has, toggle } = useMyTeams();
   const [groups, setGroups] = useState<{ name: string | null; rows: Standing[] }[] | null>(null);
+  const [view, setView] = useState<"table" | "goals" | "assists">("table");
+  const [leaders, setLeaders] = useState<{ goals: Leader[]; assists: Leader[] } | null>(null);
+  useEffect(() => {
+    if (!league) return;
+    setView("table");
+    setLeaders(null);
+    fetch(`/api/leaders?league=${league.code}`)
+      .then((r) => r.json())
+      .then(setLeaders)
+      .catch(() => setLeaders({ goals: [], assists: [] }));
+  }, [league]);
   useEffect(() => {
     if (!league) return;
     setGroups(null);
@@ -223,8 +235,41 @@ function TableSheet({ league, onClose }: { league: League | null; onClose: () =>
       .catch(() => setGroups([]));
   }, [league]);
   return (
-    <Sheet open={!!league} title={league ? `${league.name} table` : ""} onClose={onClose}>
-      {!groups ? (
+    <Sheet open={!!league} title={league?.name ?? ""} onClose={onClose}>
+      <div className="mb-3 flex gap-1.5 rounded-full bg-surface-2 p-1">
+        {(["table", "goals", "assists"] as const).map((t) => (
+          <button key={t} onClick={() => setView(t)} className={`h-8 flex-1 rounded-full text-[13px] font-semibold ${view === t ? "bg-ink text-bg" : "text-muted"}`}>
+            {t === "table" ? "Table" : t === "goals" ? "Top scorers" : "Assists"}
+          </button>
+        ))}
+      </div>
+      {view !== "table" ? (
+        !leaders ? (
+          <p className="py-8 text-center text-sm text-muted">Loading…</p>
+        ) : !leaders[view].length ? (
+          <p className="py-8 text-center text-sm text-muted">Not available for this league yet.</p>
+        ) : (
+          <ol className="space-y-0.5">
+            {leaders[view].map((p, i) => (
+              <li key={p.name + i} className={`flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm ${/aston villa/i.test(p.team) ? "villa-row font-semibold" : has(p.team) ? "font-semibold" : ""}`}>
+                <span className="w-5 shrink-0 text-right tabular-nums text-faint">{i + 1}</span>
+                {p.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={p.logo} alt="" loading="lazy" className="size-5 shrink-0 object-contain" />
+                ) : (
+                  <span className="size-5 shrink-0" />
+                )}
+                <span className="min-w-0 flex-1 truncate">
+                  {p.name}
+                  <span className="ml-1.5 text-xs font-normal text-faint">{p.team}</span>
+                </span>
+                {p.played != null && <span className="text-xs tabular-nums text-faint">{p.played} apps</span>}
+                <span className="w-7 text-right font-bold tabular-nums">{p.value}</span>
+              </li>
+            ))}
+          </ol>
+        )
+      ) : !groups ? (
         <p className="py-8 text-center text-sm text-muted">Loading…</p>
       ) : !groups.length ? (
         <p className="py-8 text-center text-sm text-muted">No table available.</p>

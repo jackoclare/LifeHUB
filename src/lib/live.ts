@@ -119,7 +119,7 @@ export function useLiveMatch(fav: FavTeam[]): LiveState | null {
         .then((j: LiveMatch) => alive && setData(j))
         .catch(() => {});
     load();
-    const t = setInterval(load, 60_000);
+    const t = setInterval(load, 30_000); // ESPN has no daily limit, so check every 30s
     return () => {
       alive = false;
       clearInterval(t);

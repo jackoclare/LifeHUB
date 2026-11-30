@@ -101,6 +101,18 @@ export function Scoreboard({ live }: { live: LiveState }) {
           <Scorers events={events} side="away" />
         </div>
       </div>
+      {phase !== "soon" && !!data?.stats?.length && (
+        <div className="mt-3 grid grid-cols-4 gap-1.5">
+          {data.stats.map((st) => (
+            <div key={st.label} className="rounded-xl bg-white/5 px-1 py-1.5 text-center">
+              <p className="text-[0.62rem] font-semibold uppercase tracking-wider text-faint">{st.label}</p>
+              <p className="mt-0.5 text-xs font-bold tabular-nums">
+                {st.home} <span className="text-faint">–</span> {st.away}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
       {data?.error && <p className="mt-2 text-[0.7rem] text-faint">Live score paused — {data.error}</p>}
     </Link>
   );

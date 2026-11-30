@@ -7,6 +7,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { currentPosition } from "@/app/map/MapHub";
 import { askAi } from "@/app/ai/AiChat";
+import { useVoiceNote } from "@/lib/voice";
+
+const transcribeVoice = (audio: string) => askAi({ mode: "transcribe", audio });
 import { Mascot } from "@/components/Mascot";
 import { useVibe } from "@/lib/vibe";
 import { createClient } from "@/lib/supabase/client";
@@ -336,62 +339,23 @@ export function Assistant() {
     [user, router, respond],
   );
 
+  // Voice: record with the mic and let the AI (Whisper) write it out. Works in Safari AND the
+  // iPhone Home Screen app — Apple's built-in speech recognition kept failing silently.
+  const voice = useVoiceNote((heard) => {
+    setText(heard);
+    run(heard);
+  }, transcribeVoice);
   const listen = () => {
-    const w = window as unknown as { SpeechRecognition?: SR; webkitSpeechRecognition?: SR };
-    const Rec = w.SpeechRecognition || w.webkitSpeechRecognition;
-    if (!Rec || !canListen) {
-      primeSpeech();
-      setHint("Tap the 🎤 on your keyboard and speak — then press Send.");
-      inputRef.current?.focus();
-      return;
-    }
-    if (listening) {
-      recRef.current?.stop();
-      return;
-    }
     primeSpeech();
     setHint(null);
-    const rec = new Rec();
-    rec.lang = "en-GB";
-    rec.interimResults = true;
-    rec.continuous = false;
-    finalRef.current = "";
-    heardRef.current = "";
-    rec.onresult = (e: SR) => {
-      let interim = "";
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        const r = e.results[i];
-        if (r.isFinal) finalRef.current += r[0].transcript;
-        else interim += r[0].transcript;
-      }
-      heardRef.current = (finalRef.current + interim).trim();
-      setText(heardRef.current);
-    };
-    rec.onerror = (e: SR) => {
-      setListening(false);
-      const code = String(e?.error ?? "");
-      if (code === "no-speech" || code === "aborted") setHint("I didn't hear anything — tap the mic and try again.");
-      else if (code === "not-allowed" || code === "service-not-allowed")
-        setHint("The microphone is blocked here. On iPhone: Settings → Apps → Safari → Microphone → Allow, or type below and use the 🎤 on your keyboard.");
-      else if (code === "network") setHint("Speech recognition needs an internet connection — try again, or type below.");
-      else setHint("Voice didn't work that time — type below, or use the 🎤 on your keyboard.");
-    };
-    rec.onend = () => {
-      setListening(false);
-      // Safari often ends without marking a result as final, so fall back to everything heard
-      const said = (finalRef.current.trim() || heardRef.current).trim();
-      if (said) run(said);
-    };
-    recRef.current = rec;
+    if (voice.state === "recording") {
+      voice.stop();
+      return;
+    }
+    if (voice.state === "working") return;
     setReply(null);
     setText("");
-    setListening(true);
-    try {
-      rec.start();
-    } catch {
-      setListening(false);
-      setHint("Voice isn't available here — type below, or use the 🎤 on your keyboard.");
-    }
+    voice.start();
   };
 
   // Close on Escape
@@ -505,7 +469,7 @@ export function Assistant() {
 
             {/* Orb */}
             <div className="flex flex-col items-center px-5 pb-2 pt-4">
-              <button onClick={listen} aria-label={listening ? "Stop listening" : "Tap and speak"} className={`orb ${listening ? "is-listening" : ""} ${busy ? "is-busy" : ""}`}>
+              <button onClick={listen} aria-label={voice.state === "recording" ? "Stop listening" : "Tap and speak"} className={`orb ${voice.state === "recording" ? "is-listening" : ""} ${busy || voice.state === "working" ? "is-busy" : ""}`}>
                 <span className="orb-ring" />
                 <span className="orb-ring orb-ring-2" />
                 <span className="orb-core">
@@ -513,7 +477,7 @@ export function Assistant() {
                 </span>
               </button>
               <p className="mt-4 min-h-6 text-center text-sm text-muted" aria-live="polite">
-                {listening ? "Listening… tap again when you've finished" : busy ? "Working on it…" : hint ? hint : canListen ? "Tap the mic and speak" : "Type below — or tap the 🎤 on your keyboard to speak"}
+                {voice.state === "recording" ? "Listening… tap again when you've finished" : voice.state === "working" ? "Writing down what you said…" : busy ? "Working on it…" : voice.error ? voice.error : hint ? hint : "Tap the mic and speak"}
               </p>
               {text && <p className="mt-1 max-w-sm text-center font-display text-lg font-semibold leading-snug">“{text}”</p>}
             </div>

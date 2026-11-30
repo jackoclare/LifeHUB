@@ -94,7 +94,7 @@ export function WhatsOnView() {
               (free).
             </li>
             <li>Open <b>My Apps</b> and copy your <b>Consumer Key</b>.</li>
-            <li>In Supabase → Edge Functions → Secrets, add <b>TICKETMASTER_KEY</b> with it, then tell Claude.</li>
+            <li>Paste the key to Claude in a chat — Claude switches live listings on for you.</li>
           </ol>
           <p className="text-xs text-faint">Until then, the local listings below cover most of what&apos;s on.</p>
         </section>

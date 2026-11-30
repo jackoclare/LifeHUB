@@ -52,7 +52,7 @@ export function DateStrip({
             className={`flex min-w-[3.6rem] shrink-0 snap-center flex-col items-center gap-1 rounded-full px-2 pb-3 pt-2.5 transition-all duration-300 active:scale-95 ${
               on ? "text-white shadow-lg" : dark ? "bg-white/[0.06] text-white/80" : "bg-surface text-ink shadow-[var(--shadow)]"
             }`}
-            style={on ? { background: accent, color: dark ? "#0b0d07" : "#fff", boxShadow: `0 10px 24px -10px ${accent}` } : undefined}
+            style={on ? { background: accent, color: "#fff", boxShadow: "none" } : undefined}
             aria-pressed={on}
           >
             <span className={`grid size-9 place-items-center rounded-full text-[0.95rem] font-bold tabular-nums ${on ? (dark ? "bg-black/10" : "bg-white text-ink") : ""}`}>{d.getDate().toString().padStart(2, "0")}</span>

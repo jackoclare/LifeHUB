@@ -216,7 +216,7 @@ function SetupCard({ from }: { from: string }) {
         <li>Find the <b>Live Departure Board</b> data product and press <b>Subscribe</b> — it&apos;s free with no limit.</li>
         <li>Open your subscription → <b>Specification</b> tab → copy the <b>Consumer key</b>.</li>
         <li>
-          In Supabase → Edge Functions → Secrets, add <b>RAIL_DATA_KEY</b> with that key. Then tell Claude it&apos;s done.
+          Paste the key to Claude in a chat — Claude switches live trains on for you.
         </li>
       </ol>
       <a href={`https://www.nationalrail.co.uk/live-trains/departures/${from.toLowerCase()}/`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full">

@@ -2809,3 +2809,34 @@ html[data-theme="dark"] .fb-item:hover {
 .villa-row td:last-child {
   border-radius: 0 0.6rem 0.6rem 0;
 }
+
+/* ---------- Assistant heads-ups (30 Nov) ---------- */
+.headsup-bubble {
+  animation: sc-pop 0.35s var(--bounce) both;
+  box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.7);
+}
+.headsup {
+  animation: rise 0.25s ease both;
+}
+
+/* ---------- Clean dark: Sport + Walk & run leftovers (30 Nov) ---------- */
+.theme-sport {
+  --bg: #1c1c1e;
+  --bg-elevated: #2c2c2e;
+  --surface: #2c2c2e;
+  --surface-2: #3a3a3c;
+  --accent: #0a84ff;
+  --accent-soft: rgb(10 132 255 / 0.18);
+  background: transparent !important;
+}
+.theme-sport .btn-primary {
+  color: #fff;
+}
+.move-start {
+  color: var(--tile);
+  background: var(--surface) !important;
+  box-shadow: 0 8px 24px -16px rgb(0 0 0 / 0.7) !important;
+}
+.move-start svg {
+  filter: none !important;
+}

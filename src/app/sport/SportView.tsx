@@ -20,7 +20,7 @@ export function SportView() {
       </h2>
       <PillTabs<Tab>
         dark
-        accent="#c5f82a"
+        accent="#0a84ff"
         value={tab}
         onChange={setTab}
         options={[

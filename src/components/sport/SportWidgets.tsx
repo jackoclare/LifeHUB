@@ -121,12 +121,12 @@ export function ScoreCard({ m, highlight = false, label }: { m: Match; highlight
   return (
     <Link
       href={`/sport/match/${m.id}`}
-      className={`relative block overflow-hidden rounded-[1.9rem] p-5 transition-transform duration-300 active:scale-[0.98] ${highlight ? "text-[#0b0d07]" : "bg-[#1b1e18] text-white"}`}
-      style={highlight ? { background: "linear-gradient(160deg, #d4ff3a, #b6f000)" } : undefined}
+      className={`relative block overflow-hidden rounded-[1.9rem] p-5 transition-transform duration-300 active:scale-[0.98] ${highlight ? "text-white" : "bg-[#2c2c2e] text-white"}`}
+      style={highlight ? { background: "linear-gradient(150deg, #7d1a45, #670e36 60%, #4a2340)" } : undefined}
     >
       <div className="flex items-start justify-between gap-3">
         <p className="truncate text-lg font-bold">{label ?? m.league ?? "Football"}</p>
-        <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${highlight ? "bg-[#0b0d07] text-white" : "bg-white/10 text-white/80"} ${live ? "animate-pulse" : ""}`}>
+        <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${highlight ? "bg-white/20 text-white" : "bg-white/10 text-white/80"} ${live ? "animate-pulse" : ""}`}>
           {live ? "● Live" : status}
         </span>
       </div>
@@ -145,7 +145,7 @@ export function ScoreCard({ m, highlight = false, label }: { m: Match; highlight
               {m.kickoff ? new Date(m.kickoff).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }) : "TBC"}
             </p>
           )}
-          <p className={`mt-1 text-xs font-semibold uppercase ${highlight ? "text-black/60" : "text-white/50"}`}>
+          <p className={`mt-1 text-xs font-semibold uppercase ${highlight ? "text-white/70" : "text-white/50"}`}>
             {played ? (m.kickoff ? new Date(m.kickoff).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "FT") : cd && !live ? `in ${cd}` : m.kickoff ? new Date(m.kickoff).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : ""}
           </p>
         </div>
@@ -154,7 +154,7 @@ export function ScoreCard({ m, highlight = false, label }: { m: Match; highlight
           <span className="w-full truncate text-sm font-bold uppercase tracking-wide">{short(m.away)}</span>
         </div>
       </div>
-      <p className={`mt-4 flex items-center justify-center gap-1 text-xs font-semibold ${highlight ? "text-black/70" : "text-[#c5f82a]"}`}>
+      <p className={`mt-4 flex items-center justify-center gap-1 text-xs font-semibold ${highlight ? "text-white/85" : "text-[#64d2ff]"}`}>
         Lineups & match details <ChevronRight size={13} />
       </p>
     </Link>

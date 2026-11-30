@@ -8,6 +8,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { currentPosition } from "@/app/map/MapHub";
 import { askAi } from "@/app/ai/AiChat";
 import { useVoiceNote } from "@/lib/voice";
+import { HeadsUpList, useHeadsUps } from "./HeadsUp";
 
 const transcribeVoice = (audio: string) => askAi({ mode: "transcribe", audio });
 import { Mascot } from "@/components/Mascot";
@@ -32,6 +33,25 @@ export function Assistant() {
   const router = useRouter();
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
+  const heads = useHeadsUps();
+  // Once a day the stick man pipes up when he's noticed something
+  const [bubble, setBubble] = useState(false);
+  useEffect(() => {
+    if (!heads.length) return;
+    const today = new Date().toDateString();
+    try {
+      if (localStorage.getItem("mlh.headsup.bubble") === today) return;
+      localStorage.setItem("mlh.headsup.bubble", today);
+    } catch {
+      return;
+    }
+    const show = setTimeout(() => setBubble(true), 1800);
+    const hide = setTimeout(() => setBubble(false), 9000);
+    return () => {
+      clearTimeout(show);
+      clearTimeout(hide);
+    };
+  }, [heads.length]);
   const [text, setText] = useState("");
   const [listening, setListening] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -390,12 +410,29 @@ export function Assistant() {
         className="assistant-fab fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-40 grid size-14 place-items-center rounded-full text-white lg:bottom-8 lg:right-8"
       >
         <Mascot mood={vibe.mood} size={46} title="Ask LifeHub" />
+        {heads.length > 0 && <span className="absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full bg-[#ff453a] px-1 text-[11px] font-bold text-white ring-2 ring-bg">{heads.length}</span>}
       </button>
+      {bubble && !open && (
+        <button
+          onClick={() => {
+            setBubble(false);
+            setOpen(true);
+            setReply(null);
+            setText("");
+          }}
+          className="headsup-bubble fixed bottom-[calc(9.4rem+env(safe-area-inset-bottom))] right-4 z-40 max-w-[15rem] rounded-2xl rounded-br-md bg-surface-2 px-3.5 py-2.5 text-left text-sm shadow-xl lg:bottom-24 lg:right-8"
+        >
+          <span className="font-semibold">I&apos;ve spotted {heads.length === 1 ? "something" : `${heads.length} things`} for you</span>
+          <span className="block truncate text-xs text-muted">
+            {heads[0].emoji} {heads[0].title}
+          </span>
+        </button>
+      )}
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label="Assistant">
           <button aria-label="Close" className="sheet-backdrop absolute inset-0 bg-black/60 backdrop-blur-md" onClick={() => setOpen(false)} />
-          <div className="sheet-panel pb-safe relative w-full overflow-hidden rounded-t-[1.8rem] border border-line bg-bg-elevated sm:max-w-lg sm:rounded-[1.8rem]">
+          <div className="sheet-panel pb-safe relative max-h-[88dvh] w-full overflow-y-auto rounded-t-[1.8rem] border border-line bg-bg-elevated sm:max-w-lg sm:rounded-[1.8rem]">
             <div className="flex items-center justify-between px-5 pt-4">
               <p className="flex items-center gap-2 text-sm font-semibold">
                 <Mascot mood={busy ? "happy" : vibe.mood} size={30} /> Your LifeHub assistant
@@ -513,13 +550,16 @@ export function Assistant() {
                 </div>
               ) : (
                 !text && (
+                  <>
+                  <HeadsUpList items={heads} onNavigate={() => setOpen(false)} />
                   <div className="flex flex-wrap justify-center gap-2">
-                    {EXAMPLES.slice(0, 4).map((ex) => (
+                    {EXAMPLES.slice(0, heads.length ? 2 : 4).map((ex) => (
                       <button key={ex} className="chip min-h-9 px-3!" onClick={() => (primeSpeech(), setText(ex), run(ex))}>
                         {ex}
                       </button>
                     ))}
                   </div>
+                  </>
                 )
               )}
             </div>

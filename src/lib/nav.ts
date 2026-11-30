@@ -27,7 +27,7 @@ import {
   TrainFront,
   CircleParking,
   Ticket,
-  type LucideIcon, Map as MapIcon, Sparkles as SparklesIcon, Bell, Car, FolderLock, Compass, Wallet, ChefHat, Hammer as HomeIcon, LayoutGrid, Search, Presentation } from "lucide-react";
+  type LucideIcon, Map as MapIcon, Sparkles as SparklesIcon, Bell, Car, FolderLock, Compass, Wallet, ChefHat, Hammer as HomeIcon, LayoutGrid, Search, Presentation, Smartphone } from "lucide-react";
 
 export type Section = {
   href: string;
@@ -84,6 +84,7 @@ export const sections: Section[] = [
   { href: "/health", label: "Health", icon: Dumbbell, color: "var(--c-health)", phase: 5, group: "Health", blurb: "Apple Watch activity, food diary and nutrition.", keywords: "apple watch food calories nutrition diary" },
 
   { href: "/showcase", label: "Show off mode", short: "Show off", icon: Presentation, color: "var(--accent)", phase: 6, group: "App", blurb: "A full-screen tour of LifeHub to show people what it can do.", keywords: "showcase demo tour impress present" },
+  { href: "/widget", label: "Home Screen widget", short: "Widget", icon: Smartphone, color: "var(--c-sport)", phase: 6, group: "App", blurb: "Put LifeHub on your iPhone Home Screen and Lock Screen.", keywords: "widget home screen lock screen scriptable iphone" },
   { href: "/settings", label: "Settings", icon: Settings, color: "var(--c-news)", phase: 1, group: "App", blurb: "Theme, dashboard and notification preferences.", keywords: "profile preferences theme notifications pin" },
 ];
 
@@ -112,7 +113,7 @@ export const hubs: { id: Hub; icon: LucideIcon; color: string; tagline: string }
   { id: "Sport & TV", icon: Trophy, color: "var(--c-sport)", tagline: "Villa, scores, quiz and telly" },
   { id: "Health", icon: Dumbbell, color: "var(--c-health)", tagline: "Activity, food and habits" },
 ];
-const HUB_ORDER = ["/", "/calendar", "/alerts", "/ai", "/bills", "/deals", "/wishlist", "/warranties", "/shopping", "/meals", "/parcels", "/home", "/bins", "/birthdays", "/documents", "/mail", "/rent", "/car", "/fuel", "/parking", "/weather", "/map", "/explore", "/whatson", "/trains", "/travel", "/packing", "/sport", "/quiz", "/tv", "/news", "/health", "/move", "/habits", "/showcase", "/settings"];
+const HUB_ORDER = ["/", "/calendar", "/alerts", "/ai", "/bills", "/deals", "/wishlist", "/warranties", "/shopping", "/meals", "/parcels", "/home", "/bins", "/birthdays", "/documents", "/mail", "/rent", "/car", "/fuel", "/parking", "/weather", "/map", "/explore", "/whatson", "/trains", "/travel", "/packing", "/sport", "/quiz", "/tv", "/news", "/health", "/move", "/habits", "/showcase", "/widget", "/settings"];
 export const hubSections = (hub: Hub) => sections.filter((s) => s.group === hub).sort((a, b) => HUB_ORDER.indexOf(a.href) - HUB_ORDER.indexOf(b.href));
 
 /** Forgiving search across every page: name, hub, blurb and keywords. Best matches first. */

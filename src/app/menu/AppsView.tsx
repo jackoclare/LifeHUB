@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, ChevronRight, Presentation, Search, Star, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Presentation, Search, Smartphone, Star, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useAlerts } from "@/app/alerts/AlertsView";
 import { hubSections, hubs, searchSections, sections, type Hub, type Section } from "@/lib/nav";
@@ -144,7 +144,17 @@ export function AppsView() {
             })}
           </div>
 
-          <Link href="/showcase" className="mt-5 flex items-center gap-3.5 rounded-[1.5rem] bg-surface px-4 py-3.5 active:bg-surface-2">
+          <Link href="/widget" className="mt-5 flex items-center gap-3.5 rounded-[1.5rem] bg-surface px-4 py-3.5 active:bg-surface-2">
+            <span className="grid size-11 place-items-center rounded-[0.9rem] bg-[#670E36] text-[#95BFE5]">
+              <Smartphone size={19} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-bold">Home Screen widget</span>
+              <span className="block truncate text-xs text-muted">Villa, weather and your day without opening the app</span>
+            </span>
+            <ChevronRight size={18} className="text-faint" />
+          </Link>
+          <Link href="/showcase" className="mt-2.5 flex items-center gap-3.5 rounded-[1.5rem] bg-surface px-4 py-3.5 active:bg-surface-2">
             <span className="grid size-11 place-items-center rounded-[0.9rem] bg-accent text-white">
               <Presentation size={19} />
             </span>

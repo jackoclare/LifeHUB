@@ -2787,3 +2787,25 @@ html[data-theme="dark"] .fb-item:hover {
 .story-fill {
   box-shadow: none;
 }
+
+/* ---------- Home: Villa hub (30 Nov) — claret & blue header, calm card ---------- */
+.villa-band {
+  background: linear-gradient(100deg, #670e36 0%, #7d1a45 55%, #4a6f94 130%);
+}
+.villa-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.villa-row td {
+  background: rgb(149 191 229 / 0.14);
+}
+.villa-row td:first-child {
+  border-radius: 0.6rem 0 0 0.6rem;
+  box-shadow: inset 3px 0 0 #95bfe5;
+}
+.villa-row td:last-child {
+  border-radius: 0 0.6rem 0.6rem 0;
+}

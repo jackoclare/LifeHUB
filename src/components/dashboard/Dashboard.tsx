@@ -26,6 +26,7 @@ import { readCache, writeCache } from "@/lib/cache";
 import { FILTER_CARDS, HOME_FILTERS, HomeHero, QuickActions, useSpotlight, type HomeFilter } from "./HomeHero";
 import { PillTabs } from "@/components/kit";
 import { FootballNews } from "./FootballNews";
+import { VillaHub } from "./VillaHub";
 
 function greeting(h: number) {
   if (h < 12) return "Good morning";
@@ -57,6 +58,7 @@ export function Dashboard() {
       <HomeHero now={now} events={events} editing={editing} onToggleEdit={() => setEditing((e) => !e)} />
       {!editing && <QuickActions />}
       {!editing && <DailyBriefing events={events} />}
+      {!editing && <VillaHub />}
       {!editing && <FootballNews />}
       {!editing && (
         <div className="sticky top-0 z-20 -mx-4 mb-4 bg-bg/80 px-4 py-2 backdrop-blur-xl sm:static sm:mx-0 sm:bg-transparent sm:px-0 sm:backdrop-blur-none">

@@ -104,11 +104,11 @@ export type Hub = (typeof groups)[number];
 /** Hubs bunch related sections together; each hub page shows tabs for its sections. */
 export const hubs: { id: Hub; icon: LucideIcon; color: string; tagline: string }[] = [
   { id: "Today", icon: SparklesIcon, color: "var(--accent)", tagline: "Your day, alerts and the assistant" },
+  { id: "Out & about", icon: Compass, color: "var(--c-discover)", tagline: "Weather, maps, trains and trips" },
   { id: "Money", icon: Wallet, color: "var(--c-money)", tagline: "Bills, deals and returns" },
   { id: "Food & shopping", icon: ChefHat, color: "var(--c-shop)", tagline: "Lists, meals and parcels" },
   { id: "Home", icon: HomeIcon, color: "var(--c-travel)", tagline: "Jobs, bins, birthdays and paperwork" },
   { id: "Car", icon: Car, color: "var(--c-discover)", tagline: "MOT, fuel and parking" },
-  { id: "Out & about", icon: Compass, color: "var(--c-discover)", tagline: "Weather, maps, trains and trips" },
   { id: "Sport & TV", icon: Trophy, color: "var(--c-sport)", tagline: "Villa, scores, quiz and telly" },
   { id: "Health", icon: Dumbbell, color: "var(--c-health)", tagline: "Activity, food and habits" },
 ];

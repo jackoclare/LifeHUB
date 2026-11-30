@@ -2855,3 +2855,72 @@ html[data-theme="dark"] .fb-item:hover {
 .orb.is-listening .orb-ring {
   background: radial-gradient(circle, rgb(255 69 58 / 0.35), transparent 70%) !important;
 }
+
+/* ---------- Apps page v2 (30 Nov) — modern home-screen look ---------- */
+.apps-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.apps-search {
+  background: linear-gradient(var(--bg) 70%, transparent);
+}
+.apps-dock {
+  background: rgb(255 255 255 / 0.06);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+.hub-card {
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--tile) 16%, transparent), transparent 60%),
+    var(--surface);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05), 0 14px 34px -24px rgb(0 0 0 / 0.8);
+}
+.app-icon-v2 {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--tile) 100%, #fff 18%), var(--tile) 55%, color-mix(in srgb, var(--tile) 100%, #000 18%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 8px 18px -10px rgb(0 0 0 / 0.75);
+  transition: transform 0.18s var(--bounce);
+}
+.app-tile:hover .app-icon-v2 {
+  transform: translateY(-2px);
+}
+.app-tile:active .app-icon-v2 {
+  transform: scale(0.9);
+}
+.app-tile:hover span:last-child {
+  color: var(--text);
+}
+[data-theme="light"] .apps-dock {
+  background: rgb(0 0 0 / 0.04);
+}
+
+/* ---------- Apps page v2 (30 Nov) — drop-down groups ---------- */
+.apps-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.apps-search {
+  background: linear-gradient(var(--bg) 72%, transparent);
+}
+.hub-drop {
+  transition: box-shadow 0.25s ease, background 0.25s ease;
+  box-shadow: 0 10px 28px -22px rgb(0 0 0 / 0.8);
+}
+.hub-drop-open {
+  background:
+    radial-gradient(130% 80% at 0% 0%, color-mix(in srgb, var(--tile) 12%, transparent), transparent 55%),
+    var(--surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 28%, transparent), 0 16px 36px -24px rgb(0 0 0 / 0.85);
+}

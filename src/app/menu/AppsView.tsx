@@ -1,157 +1,184 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Check, Pencil, Presentation, Search, Star, X } from "lucide-react";
-import { useState } from "react";
-import { hubSections, hubs, searchSections, sections, type Section } from "@/lib/nav";
+import { ChevronDown, ChevronRight, Presentation, Search, Star, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { useAlerts } from "@/app/alerts/AlertsView";
+import { hubSections, hubs, searchSections, sections, type Hub, type Section } from "@/lib/nav";
 import { togglePin, useNavMemory } from "@/lib/recents";
 
-/** Every page in LifeHub as an app icon, grouped by hub — with instant search, pins and recents. */
+const OPEN_KEY = "mlh.apps.open.v1";
+
+/**
+ * "Apps" — a clean list of hubs you tap to drop down, instead of a wall of icons.
+ * Sticky search, favourites as chips, live red counts where something needs you (from Alerts).
+ */
 export function AppsView() {
   const [q, setQ] = useState("");
-  const [editing, setEditing] = useState(false);
-  const { pins, recent, isPinned } = useNavMemory();
+  const [open, setOpen] = useState<Hub[]>([]);
+  const { pins, isPinned } = useNavMemory();
+  const alerts = useAlerts();
   const results = q.trim() ? searchSections(q) : null;
   const count = sections.filter((s) => s.group !== "App").length;
 
+  // Remember which drop-downs were open
+  useEffect(() => {
+    try {
+      const v = JSON.parse(localStorage.getItem(OPEN_KEY) ?? "[]");
+      if (Array.isArray(v)) setOpen(v);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+  const toggle = (h: Hub) =>
+    setOpen((o) => {
+      const next = o.includes(h) ? o.filter((x) => x !== h) : [...o, h];
+      try {
+        localStorage.setItem(OPEN_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+
+  // Live counts: how many alerts point at each page
+  const badges = useMemo(() => {
+    const m: Record<string, number> = {};
+    for (const a of alerts) {
+      const base = "/" + (a.href.split("/")[1] ?? "");
+      m[base] = (m[base] ?? 0) + 1;
+    }
+    return m;
+  }, [alerts]);
+
   return (
-    <>
-      <div className="mb-5 flex items-end justify-between gap-3">
-        <div>
-          <p className="mb-1 text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-accent">{count} apps · 8 hubs</p>
-          <h1 className="large-title">Everything</h1>
-        </div>
-        <button
-          onClick={() => setEditing((e) => !e)}
-          className={`flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-all active:scale-95 ${editing ? "bg-accent text-white" : "bg-surface-2 text-muted hover:text-ink"}`}
-        >
-          {editing ? <Check size={15} /> : <Pencil size={14} />} {editing ? "Done" : "Pins"}
-        </button>
+    <div className="mx-auto max-w-2xl">
+      <h1 className="text-[2.3rem] font-extrabold leading-none tracking-tight">Apps</h1>
+      <p className="mt-2 text-sm text-muted">{count} apps in 8 groups — tap one to open it.</p>
+
+      {/* Sticky search */}
+      <div className="apps-search sticky top-14 z-20 -mx-4 mb-5 mt-4 px-4 py-2 lg:top-0">
+        <label className="flex h-12 items-center gap-3 rounded-2xl bg-surface px-4">
+          <Search size={18} className="shrink-0 text-faint" />
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search — “bins”, “petrol”, “Villa”…"
+            className="h-12 min-w-0 flex-1 bg-transparent text-base font-medium outline-none placeholder:text-faint"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+          />
+          {q && (
+            <button onClick={() => setQ("")} aria-label="Clear search" className="grid size-7 place-items-center rounded-full bg-surface-2 text-muted">
+              <X size={14} />
+            </button>
+          )}
+        </label>
       </div>
 
-      {/* Instant search */}
-      <label className="search-pill mb-6 flex h-13 items-center gap-3 rounded-2xl px-4">
-        <Search size={19} className="shrink-0 text-accent" />
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Find anything — “bins”, “petrol”, “Villa”…"
-          className="h-12 min-w-0 flex-1 bg-transparent text-base font-medium outline-none placeholder:text-faint"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-        />
-        {q && (
-          <button onClick={() => setQ("")} aria-label="Clear search" className="grid size-7 place-items-center rounded-full bg-surface-2 text-muted">
-            <X size={14} />
-          </button>
-        )}
-      </label>
-
       {results ? (
-        results.length ? (
-          <ul className="stagger space-y-2">
-            {results.map((s, i) => (
-              <li key={s.href} style={{ "--i": i } as React.CSSProperties}>
-                <Link href={s.href} className="app-row card flex items-center gap-3 p-3" style={{ "--tile": s.color } as React.CSSProperties}>
-                  <AppIcon s={s} size="sm" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{s.label}</span>
-                    <span className="block truncate text-xs text-muted">
-                      {s.group} · {s.blurb}
-                    </span>
-                  </span>
-                  <ArrowRight size={16} className="text-faint" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="card p-8 text-center text-sm text-muted">Nothing called “{q}”. Try another word, or ask the assistant.</p>
-        )
+        <div className="overflow-hidden rounded-[1.5rem] bg-surface">
+          {results.length ? results.map((s) => <Row key={s.href} s={s} badge={badges[s.href]} pinned={isPinned(s.href)} showHub />) : <p className="p-8 text-center text-sm text-muted">No app called &ldquo;{q}&rdquo;.</p>}
+        </div>
       ) : (
         <>
-          {/* Show off */}
-          <Link href="/showcase" className="showcase-banner neon-ring relative mb-7 flex items-center gap-4 overflow-hidden rounded-[1.6rem] p-4 sm:p-5">
-            <span className="showcase-banner-icon grid size-12 shrink-0 place-items-center rounded-2xl">
-              <Presentation size={22} />
-            </span>
-            <span className="relative min-w-0 flex-1">
-              <span className="block text-[1.05rem] font-bold">Show someone LifeHub</span>
-              <span className="block text-sm text-muted">A slick full-screen tour with your live info — hand them the phone.</span>
-            </span>
-            <ArrowRight size={20} className="relative shrink-0 text-accent" />
-          </Link>
+          {/* Favourites */}
+          {pins.length > 0 && (
+            <section className="mb-6">
+              <p className="apps-label mb-2.5">
+                <Star size={11} fill="currentColor" className="text-[#ffd60a]" /> Favourites
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {pins.map((s) => {
+                  const Icon = s.icon;
+                  return (
+                    <Link key={s.href} href={s.href} className="relative flex h-10 items-center gap-2 rounded-full bg-surface pl-1.5 pr-4 text-sm font-semibold transition-transform active:scale-95">
+                      <span className="grid size-7 place-items-center rounded-full text-white" style={{ background: s.color }}>
+                        <Icon size={14} strokeWidth={2.4} />
+                      </span>
+                      {s.short ?? s.label}
+                      {!!badges[s.href] && <span className="ml-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#ff453a] px-1 text-[11px] font-bold text-white">{badges[s.href]}</span>}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          )}
 
-          {pins.length > 0 && <Row title="Pinned" items={pins} editing={editing} isPinned={isPinned} star />}
-          {recent.length > 0 && <Row title="Recently opened" items={recent.slice(0, 6)} editing={editing} isPinned={isPinned} />}
-
-          <div className="space-y-8">
+          {/* Drop-down groups */}
+          <div className="space-y-2.5">
             {hubs.map((h) => {
               const parts = hubSections(h.id);
+              const isOpen = open.includes(h.id);
               const Icon = h.icon;
+              const hubBadges = parts.reduce((n, p) => n + (badges[p.href] ?? 0), 0);
               return (
-                <section key={h.id} style={{ "--tile": h.color } as React.CSSProperties}>
-                  <div className="mb-3 flex items-center gap-3">
-                    <span className="hub-badge grid size-9 place-items-center rounded-xl">
-                      <Icon size={17} strokeWidth={2.3} />
+                <section key={h.id} className={`hub-drop overflow-hidden rounded-[1.5rem] bg-surface ${isOpen ? "hub-drop-open" : ""}`} style={{ "--tile": h.color } as React.CSSProperties}>
+                  <button onClick={() => toggle(h.id)} aria-expanded={isOpen} className="flex w-full items-center gap-3.5 px-4 py-3.5 text-left active:bg-surface-2">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-[0.9rem] text-white" style={{ background: h.color }}>
+                      <Icon size={20} strokeWidth={2.3} />
                     </span>
-                    <div className="min-w-0 flex-1">
-                      <h2 className="font-display text-lg font-bold leading-tight tracking-tight">{h.id}</h2>
-                      <p className="truncate text-xs text-muted">{h.tagline}</p>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[1.02rem] font-bold leading-tight">{h.id}</span>
+                      <span className="block truncate text-xs text-muted">{h.tagline}</span>
+                    </span>
+                    {hubBadges > 0 ? (
+                      <span className="grid h-6 min-w-6 place-items-center rounded-full bg-[#ff453a] px-1.5 text-xs font-bold text-white">{hubBadges}</span>
+                    ) : (
+                      <span className="text-xs font-medium text-faint">{parts.length}</span>
+                    )}
+                    <ChevronDown size={18} className={`shrink-0 text-faint transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
+                  </button>
+                  <div className={`side-drawer ${isOpen ? "side-drawer-open" : ""}`}>
+                    <div>
+                      <div className="border-t border-line">
+                        {parts.map((s) => (
+                          <Row key={s.href} s={s} badge={badges[s.href]} pinned={isPinned(s.href)} />
+                        ))}
+                      </div>
                     </div>
                   </div>
-                  <AppGrid items={parts} editing={editing} isPinned={isPinned} />
                 </section>
               );
             })}
           </div>
+
+          <Link href="/showcase" className="mt-5 flex items-center gap-3.5 rounded-[1.5rem] bg-surface px-4 py-3.5 active:bg-surface-2">
+            <span className="grid size-11 place-items-center rounded-[0.9rem] bg-accent text-white">
+              <Presentation size={19} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-bold">Show someone LifeHub</span>
+              <span className="block truncate text-xs text-muted">Full-screen tour with your live info</span>
+            </span>
+            <ChevronRight size={18} className="text-faint" />
+          </Link>
         </>
       )}
-    </>
-  );
-}
-
-function Row({ title, items, editing, isPinned, star }: { title: string; items: Section[]; editing: boolean; isPinned: (h: string) => boolean; star?: boolean }) {
-  return (
-    <section className="mb-7">
-      <h2 className="mb-3 flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-[0.14em] text-faint">
-        {star && <Star size={12} fill="currentColor" className="text-[#ffd60a]" />} {title}
-      </h2>
-      <AppGrid items={items} editing={editing} isPinned={isPinned} />
-    </section>
-  );
-}
-
-function AppGrid({ items, editing, isPinned }: { items: Section[]; editing: boolean; isPinned: (h: string) => boolean }) {
-  return (
-    <div className="stagger grid grid-cols-4 gap-x-2 gap-y-4 sm:grid-cols-6 lg:grid-cols-8">
-      {items.map((s, i) => (
-        <div key={s.href} className="relative" style={{ "--i": i } as React.CSSProperties}>
-          <Link href={s.href} className="app-tile flex flex-col items-center gap-1.5" style={{ "--tile": s.color } as React.CSSProperties} aria-label={s.label}>
-            <AppIcon s={s} />
-            <span className="w-full truncate text-center text-[0.72rem] font-medium text-muted">{s.short ?? s.label}</span>
-          </Link>
-          {editing && s.href !== "/" && (
-            <button
-              onClick={() => togglePin(s.href)}
-              aria-label={isPinned(s.href) ? `Unpin ${s.label}` : `Pin ${s.label}`}
-              className={`pin-toggle absolute -top-1 right-1 grid size-6 place-items-center rounded-full ${isPinned(s.href) ? "bg-[#ffd60a] text-black" : "bg-surface-2 text-muted"}`}
-            >
-              <Star size={12} fill={isPinned(s.href) ? "currentColor" : "none"} />
-            </button>
-          )}
-        </div>
-      ))}
     </div>
   );
 }
 
-function AppIcon({ s, size = "lg" }: { s: Section; size?: "lg" | "sm" }) {
+/** One page inside a group: name + what it does, live count, star to favourite. */
+function Row({ s, badge, pinned, showHub }: { s: Section; badge?: number; pinned: boolean; showHub?: boolean }) {
   const Icon = s.icon;
   return (
-    <span className={`app-icon grid place-items-center ${size === "lg" ? "size-[3.6rem] rounded-[1.15rem]" : "size-11 rounded-[0.9rem]"}`} style={{ "--tile": s.color } as React.CSSProperties}>
-      <Icon size={size === "lg" ? 25 : 20} strokeWidth={2.1} />
-    </span>
+    <div className="flex items-center border-b border-line last:border-0">
+      <Link href={s.href} className="flex min-w-0 flex-1 items-center gap-3 py-3 pl-5 pr-2 active:bg-surface-2">
+        <Icon size={18} strokeWidth={2.2} className="shrink-0" style={{ color: s.color }} />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[0.95rem] font-semibold">{s.label}</span>
+          <span className="block truncate text-xs text-muted">{showHub ? `${s.group} · ` : ""}{s.blurb}</span>
+        </span>
+        {!!badge && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#ff453a] px-1 text-[11px] font-bold text-white">{badge}</span>}
+        <ChevronRight size={16} className="shrink-0 text-faint" />
+      </Link>
+      {s.href !== "/" && (
+        <button onClick={() => togglePin(s.href)} aria-label={pinned ? `Remove ${s.label} from favourites` : `Add ${s.label} to favourites`} className={`grid size-11 shrink-0 place-items-center ${pinned ? "text-[#ffd60a]" : "text-faint/60 hover:text-faint"}`}>
+          <Star size={15} fill={pinned ? "currentColor" : "none"} />
+        </button>
+      )}
+    </div>
   );
 }

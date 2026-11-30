@@ -27,7 +27,7 @@ import {
   TrainFront,
   CircleParking,
   Ticket,
-  type LucideIcon, Map as MapIcon, Sparkles as SparklesIcon, Bell, Car, FolderLock, Compass, Wallet, ChefHat, Hammer as HomeIcon, LayoutGrid, Search, Presentation, Smartphone, CalendarHeart } from "lucide-react";
+  type LucideIcon, Map as MapIcon, Sparkles as SparklesIcon, Bell, Car, FolderLock, Compass, Wallet, ChefHat, Hammer as HomeIcon, LayoutGrid, Search, Presentation, Smartphone, CalendarHeart, Goal } from "lucide-react";
 
 export type Section = {
   href: string;
@@ -77,6 +77,7 @@ export const sections: Section[] = [
 
   { href: "/news", label: "News", icon: Newspaper, color: "var(--c-news)", phase: 4, group: "Sport & TV", blurb: "Live headlines from the BBC — top stories, UK, football and sport.", keywords: "bbc headlines" },
   { href: "/sport", label: "Sport", icon: Trophy, color: "var(--c-sport)", phase: 4, group: "Sport & TV", blurb: "Live scores, fixtures, tables and football news.", keywords: "football villa scores fixtures tables premier league" },
+  { href: "/scores", label: "Scores & fixtures", short: "Scores", icon: Goal, color: "var(--c-sport)", phase: 4, group: "Sport & TV", blurb: "Results, fixtures, live scores and tables — every English league and Europe's top leagues.", keywords: "results fixtures live scores tables championship league one league two la liga serie a bundesliga ligue 1 champions league" },
   { href: "/tv", label: "TV guide", short: "TV", icon: Tv, color: "var(--c-tv)", phase: 4, group: "Sport & TV", blurb: "What's on now and tonight across UK Freeview channels.", keywords: "guide freeview channels tonight" },
 
   { href: "/move", label: "Walk & run", short: "Move", icon: Footprints, color: "var(--c-health)", phase: 5, group: "Health", blurb: "Track a walk or run with GPS — route, distance, pace and steps.", keywords: "walk run gps steps exercise" },
@@ -114,7 +115,7 @@ export const hubs: { id: Hub; icon: LucideIcon; color: string; tagline: string }
   { id: "Sport & TV", icon: Trophy, color: "var(--c-sport)", tagline: "Villa, scores, quiz and telly" },
   { id: "Health", icon: Dumbbell, color: "var(--c-health)", tagline: "Activity, food and habits" },
 ];
-const HUB_ORDER = ["/", "/calendar", "/alerts", "/ai", "/recap", "/bills", "/deals", "/wishlist", "/warranties", "/shopping", "/meals", "/parcels", "/home", "/bins", "/birthdays", "/documents", "/mail", "/rent", "/car", "/fuel", "/parking", "/weather", "/map", "/explore", "/whatson", "/trains", "/travel", "/packing", "/sport", "/quiz", "/tv", "/news", "/health", "/move", "/habits", "/showcase", "/widget", "/settings"];
+const HUB_ORDER = ["/", "/calendar", "/alerts", "/ai", "/recap", "/bills", "/deals", "/wishlist", "/warranties", "/shopping", "/meals", "/parcels", "/home", "/bins", "/birthdays", "/documents", "/mail", "/rent", "/car", "/fuel", "/parking", "/weather", "/map", "/explore", "/whatson", "/trains", "/travel", "/packing", "/sport", "/scores", "/quiz", "/tv", "/news", "/health", "/move", "/habits", "/showcase", "/widget", "/settings"];
 export const hubSections = (hub: Hub) => sections.filter((s) => s.group === hub).sort((a, b) => HUB_ORDER.indexOf(a.href) - HUB_ORDER.indexOf(b.href));
 
 /** Forgiving search across every page: name, hub, blurb and keywords. Best matches first. */

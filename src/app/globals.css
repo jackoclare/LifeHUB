@@ -2018,3 +2018,471 @@ h3,
 .move-start span {
   color: #fff;
 }
+
+/* =====================================================================
+   30 Nov revamp — search palette, new sidebar, app launcher, show off
+   mode and sharper effects. Black + neon, fast motion, no pink.
+   ===================================================================== */
+
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.text-neon {
+  background: var(--neon, linear-gradient(120deg, #00e5ff, #3d7bff 50%, #a855ff));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Rotating neon border — add to any rounded box */
+.neon-ring {
+  position: relative;
+  isolation: isolate;
+}
+.neon-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--spin), transparent 0 55%, #00e5ff 70%, #7c6cff 82%, transparent 95%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-border 4s linear infinite;
+  pointer-events: none;
+}
+@keyframes spin-border {
+  to { --spin: 360deg; }
+}
+
+/* Page change: quick rise out of a blur */
+.page-enter {
+  animation: page-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.995); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* Thin neon bar at the top showing scroll position */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 60;
+  transform-origin: left;
+  transform: scaleX(var(--scroll, 0));
+  background: linear-gradient(90deg, #00e5ff, #3d7bff, #a855ff);
+  box-shadow: 0 0 12px #00e5ff;
+  pointer-events: none;
+}
+
+/* Search entry points */
+.search-pill {
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent);
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+.search-pill:hover,
+.search-pill:focus-within {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 24px -10px var(--accent);
+}
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.4rem;
+  font: 600 0.68rem/1.4 var(--font-body, system-ui);
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--text) 14%, transparent);
+}
+.search-orb {
+  margin-top: -1.1rem;
+  background: var(--neon, linear-gradient(120deg, #00e5ff, #3d7bff, #a855ff));
+  box-shadow: 0 0 0 4px var(--bg), 0 0 26px -2px rgb(0 229 255 / 0.75);
+  transition: transform 0.15s var(--bounce);
+  animation: orb-breathe 3.2s ease-in-out infinite;
+}
+.tabbar-compact .search-orb {
+  margin-top: 0;
+  transform: scale(0.85);
+}
+@keyframes orb-breathe {
+  50% { box-shadow: 0 0 0 4px var(--bg), 0 0 38px 2px rgb(61 123 255 / 0.85); }
+}
+
+/* ---------- Command palette ---------- */
+html.palette-open {
+  overflow: hidden;
+}
+.palette-backdrop {
+  background: rgb(0 0 0 / 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: fade-in 0.15s ease both;
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+.palette {
+  background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8), 0 0 60px -30px var(--accent);
+  animation: palette-in 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes palette-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+}
+.palette-heading {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.palette-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tile);
+  background: color-mix(in srgb, var(--tile) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 30%, transparent);
+  transition: transform 0.12s var(--bounce), box-shadow 0.2s ease;
+}
+.palette-chip:hover {
+  box-shadow: inset 0 0 0 1px var(--tile), 0 0 18px -6px var(--tile);
+}
+.palette-chip:active {
+  transform: scale(0.94);
+}
+.palette-row {
+  transition: background 0.12s ease;
+}
+.palette-row-on {
+  background: color-mix(in srgb, var(--tile) 11%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 28%, transparent);
+}
+.palette-icon {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+  border-radius: 0.8rem;
+  color: var(--tile);
+  background: color-mix(in srgb, var(--tile) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 30%, transparent);
+}
+.palette-row-on .palette-icon {
+  box-shadow: inset 0 0 0 1px var(--tile), 0 0 18px -6px var(--tile);
+}
+
+/* ---------- Desktop sidebar ---------- */
+.side-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+  padding: 0 0.6rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.side-icon {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: 0.55rem;
+  color: var(--tile);
+  background: color-mix(in srgb, var(--tile) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 32%, transparent);
+  transition: box-shadow 0.2s ease, transform 0.2s var(--bounce);
+}
+.side-hub:hover .side-icon,
+.side-link:hover .side-icon {
+  transform: scale(1.08);
+  box-shadow: inset 0 0 0 1px var(--tile), 0 0 16px -5px var(--tile);
+}
+.side-link {
+  position: relative;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.side-link:hover {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+.side-small-icon {
+  color: var(--tile);
+  opacity: 0.75;
+}
+.side-link-on {
+  color: var(--text);
+  font-weight: 650;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--tile) 20%, transparent), color-mix(in srgb, var(--tile) 4%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 32%, transparent);
+}
+.side-link-on::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--tile);
+  box-shadow: 0 0 10px var(--tile);
+}
+.side-link-on .side-small-icon {
+  opacity: 1;
+}
+.side-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.side-drawer > * {
+  overflow: hidden;
+  min-height: 0;
+}
+.side-drawer-open {
+  grid-template-rows: 1fr;
+}
+.show-off-btn {
+  color: #000;
+  background: var(--neon, linear-gradient(120deg, #00e5ff, #3d7bff, #a855ff));
+  box-shadow: 0 0 24px -8px rgb(0 229 255 / 0.9);
+  transition: transform 0.15s var(--bounce), box-shadow 0.2s ease;
+}
+.show-off-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 34px -6px rgb(61 123 255 / 0.95);
+}
+.show-off-dot {
+  color: var(--accent);
+}
+
+/* ---------- App launcher (All apps) ---------- */
+.app-icon {
+  position: relative;
+  color: var(--tile);
+  background:
+    radial-gradient(120% 90% at 30% 0%, color-mix(in srgb, var(--tile) 34%, transparent), transparent 60%),
+    color-mix(in srgb, var(--tile) 10%, var(--surface));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 0 0 1px color-mix(in srgb, var(--tile) 38%, transparent),
+    0 10px 24px -14px var(--tile);
+  transition: transform 0.18s var(--bounce), box-shadow 0.2s ease;
+}
+.app-icon svg {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--tile) 70%, transparent));
+}
+.app-tile:hover .app-icon,
+.app-row:hover .app-icon {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 0 0 1.5px var(--tile),
+    0 14px 30px -10px var(--tile);
+}
+.app-tile:active .app-icon {
+  transform: scale(0.9);
+}
+.app-tile:hover span:last-child {
+  color: var(--text);
+}
+.hub-badge {
+  color: var(--tile);
+  background: color-mix(in srgb, var(--tile) 15%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 40%, transparent), 0 0 20px -8px var(--tile);
+}
+.pin-toggle {
+  animation: pop-in 0.2s var(--bounce) both;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.5);
+}
+@keyframes pop-in {
+  from { transform: scale(0); }
+}
+.showcase-banner {
+  background:
+    radial-gradient(80% 140% at 0% 0%, rgb(0 229 255 / 0.16), transparent 60%),
+    radial-gradient(80% 140% at 100% 100%, rgb(124 108 255 / 0.18), transparent 60%),
+    color-mix(in srgb, var(--surface) 90%, transparent);
+  transition: transform 0.18s var(--bounce);
+}
+.showcase-banner:hover {
+  transform: translateY(-2px);
+}
+.showcase-banner-icon {
+  color: #000;
+  background: var(--neon, linear-gradient(120deg, #00e5ff, #3d7bff, #a855ff));
+  box-shadow: 0 0 24px -6px rgb(0 229 255 / 0.9);
+}
+
+/* Spotlight + neon edge on every interactive card, not just Home */
+.card-interactive,
+.app-row {
+  transition: transform 0.18s var(--bounce), box-shadow 0.25s ease;
+}
+.card-interactive:hover,
+.app-row:hover {
+  transform: translateY(-2px);
+}
+[data-theme="dark"] .card-interactive:hover,
+[data-theme="dark"] .app-row:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    inset 0 0 0 1px color-mix(in srgb, var(--tile, var(--accent)) 45%, transparent),
+    0 18px 40px -20px color-mix(in srgb, var(--tile, var(--accent)) 70%, transparent);
+}
+
+/* =====================================================================
+   Show off mode
+   ===================================================================== */
+.showcase {
+  touch-action: pan-y;
+  -webkit-user-select: none;
+}
+.showcase-bg {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(40% 35% at 25% 30%, color-mix(in srgb, var(--slide) 45%, transparent), transparent 70%),
+    radial-gradient(35% 30% at 80% 75%, rgb(124 108 255 / 0.35), transparent 70%);
+  filter: blur(40px);
+  transition: background 0.8s ease;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to { transform: translate(4%, -3%) rotate(6deg) scale(1.08); }
+}
+.showcase-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+  -webkit-mask: radial-gradient(70% 60% at 50% 50%, #000, transparent);
+  mask: radial-gradient(70% 60% at 50% 50%, #000, transparent);
+  animation: grid-move 20s linear infinite;
+}
+@keyframes grid-move {
+  to { background-position: 0 420px, 420px 0; }
+}
+.story-fill {
+  width: 0;
+  animation-name: story;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  box-shadow: 0 0 8px #fff;
+}
+@keyframes story {
+  to { width: 100%; }
+}
+.sc-in {
+  animation: sc-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.sc-d1 { animation-delay: 0.1s; }
+.sc-d2 { animation-delay: 0.25s; }
+.sc-d3 { animation-delay: 0.4s; }
+.sc-d4 { animation-delay: 0.6s; }
+@keyframes sc-in {
+  from { opacity: 0; transform: translateY(22px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.sc-pop {
+  animation: sc-pop 0.7s var(--bounce) both;
+}
+@keyframes sc-pop {
+  from { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+}
+.sc-glass {
+  background: rgb(255 255 255 / 0.06);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 20px 60px -30px var(--slide);
+}
+.sc-glass .text-muted { color: rgb(255 255 255 / 0.6); }
+.sc-glass .text-faint { color: rgb(255 255 255 / 0.4); }
+.showcase-wordmark {
+  background: linear-gradient(100deg, #fff 20%, #00e5ff 40%, #7c6cff 55%, #fff 75%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 30px rgb(0 229 255 / 0.45));
+  animation: sc-in 0.6s 0.1s both, shine 3s 0.6s linear infinite;
+}
+@keyframes shine {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
+}
+.wall-icon {
+  color: var(--tile);
+  background: color-mix(in srgb, var(--tile) 14%, #050507);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 45%, transparent), 0 0 22px -8px var(--tile);
+  animation: wall-in 0.45s var(--bounce) both;
+  animation-delay: calc(0.35s + var(--n) * 35ms);
+}
+@keyframes wall-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.3); }
+}
+.sc-bubble {
+  background: linear-gradient(120deg, #00e5ff, #3d7bff);
+  box-shadow: 0 0 30px -10px #00e5ff;
+  animation: sc-in 0.3s ease both;
+}
+.sc-receipt {
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(0 245 160 / 0.4);
+  animation: sc-pop 0.4s var(--bounce) both;
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: #000;
+  animation: blink 0.8s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.sc-cta {
+  background: linear-gradient(120deg, #00e5ff, #3d7bff 55%, #a855ff);
+  box-shadow: 0 0 34px -6px rgb(0 229 255 / 0.9);
+  transition: transform 0.15s var(--bounce);
+}
+.sc-cta:active {
+  transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-ring::before,
+  .search-orb,
+  .showcase-bg,
+  .showcase-grid,
+  .showcase-wordmark {
+    animation: none;
+  }
+  .page-enter {
+    animation-duration: 0.01s;
+  }
+}

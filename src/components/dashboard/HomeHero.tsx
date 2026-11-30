@@ -11,6 +11,7 @@ import {
   Map as MapIcon,
   Mic,
   PoundSterling,
+  Presentation,
   Search,
   ShoppingCart,
   SlidersHorizontal,
@@ -118,6 +119,9 @@ export function HomeHero({ now, events, editing, onToggleEdit }: { now: Date | n
             <h1 className="truncate text-[1.45rem] font-bold leading-tight tracking-tight">Jack</h1>
             <JohnLine />
           </div>
+          <Link href="/showcase" aria-label="Show off mode" title="Show off mode" className="hero-glass show-off-dot relative grid size-11 shrink-0 place-items-center rounded-full transition-transform active:scale-90">
+            <Presentation size={18} />
+          </Link>
           <ShareDayButton now={now} next={next ? { title: next.title, when: now ? whenLabel(next, now) : "" } : null} />
           <Link href="/alerts" aria-label={`Alerts${soon ? ` (${soon})` : ""}`} className="hero-glass relative grid size-11 shrink-0 place-items-center rounded-full transition-transform active:scale-90">
             <Bell size={19} className={soon ? "bell-ring" : ""} />

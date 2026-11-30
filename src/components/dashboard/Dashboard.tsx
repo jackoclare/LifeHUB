@@ -108,7 +108,7 @@ export function Dashboard() {
         <div className="space-y-8">
           {/* Live sections — real information */}
           {visible.some((c) => LIVE.has(c.id)) && (
-            <div key={filter} className="stagger grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div key={filter} className="stagger grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
               {visible
                 .filter((c) => LIVE.has(c.id))
                 .map((c, i) => (

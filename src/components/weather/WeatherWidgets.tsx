@@ -95,10 +95,12 @@ export function WeatherWarnings({ lat, lon }: { lat: number; lon: number }) {
       alive = false;
     };
   }, [region]);
+  const [all, setAll] = useState(false);
   if (!warnings.length) return null;
+  const shown = all ? warnings : warnings.slice(0, 1);
   return (
     <div className="mb-3 space-y-2">
-      {warnings.map((w) => (
+      {shown.map((w) => (
         <a
           key={w.title + w.description.slice(0, 20)}
           href={w.link}
@@ -114,6 +116,11 @@ export function WeatherWarnings({ lat, lon }: { lat: number; lon: number }) {
           </span>
         </a>
       ))}
+      {warnings.length > 1 && (
+        <button onClick={() => setAll((a) => !a)} className="w-full rounded-xl bg-surface-2 py-1.5 text-xs font-semibold text-muted hover:text-ink">
+          {all ? "Show fewer" : `+${warnings.length - 1} more warning${warnings.length > 2 ? "s" : ""}`}
+        </button>
+      )}
     </div>
   );
 }

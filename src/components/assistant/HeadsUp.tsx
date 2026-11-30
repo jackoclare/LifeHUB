@@ -77,7 +77,11 @@ export function useHeadsUps(): HeadsUp[] {
         out.push({ id: a.id, emoji: a.emoji, title: a.title, say: `${a.detail} — tick it off when it's done.`, href: a.href });
       } else if (a.id.startsWith("wx-")) {
         out.push({ id: `${a.id}-${today}`, emoji: a.emoji, title: a.title, say: "Weather warning near you — worth taking a coat and checking travel.", href: a.href });
-      } else if (a.emoji === "⚽" && a.days <= 1.5) {
+      } else if (a.emoji === "💷" && a.days <= 2) {
+        out.push({ id: a.id, emoji: a.emoji, title: a.title, say: `${a.detail} — make sure the money's there.`, href: a.href });
+      } else if (a.emoji === "🔔") {
+        out.push({ id: a.id, emoji: a.emoji, title: a.title, say: a.detail, href: a.href });
+      } else if (a.emoji === "⚽" && a.days <= 2.6) {
         out.push({ id: a.id, emoji: a.emoji, title: a.title, say: `${a.detail}. Lineups appear about an hour before kick-off.`, href: a.href });
       }
     }

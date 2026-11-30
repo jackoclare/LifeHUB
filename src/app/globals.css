@@ -25,7 +25,7 @@
   --c-money: #34c759;
   --c-travel: #007aff;
   --c-sport: #af52de;
-  --c-health: #ff2d55;
+  --c-health: #ff3b30;
   --c-shop: #ff9500;
   --c-discover: #30b0c7;
   --c-tv: #5856d6;
@@ -49,7 +49,7 @@
   --c-money: #30d158;
   --c-travel: #0a84ff;
   --c-sport: #bf5af2;
-  --c-health: #ff375f;
+  --c-health: #ff453a;
   --c-shop: #ff9f0a;
   --c-discover: #40c8e0;
   --c-tv: #5e5ce6;
@@ -2839,4 +2839,19 @@ html[data-theme="dark"] .fb-item:hover {
 }
 .move-start svg {
   filter: none !important;
+}
+
+/* Mic orb: plain iPhone blue (no pink) */
+.orb-core {
+  background: #0a84ff !important;
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.7) !important;
+}
+.orb.is-listening .orb-core {
+  background: #ff453a !important;
+}
+.orb-ring {
+  background: radial-gradient(circle, rgb(10 132 255 / 0.35), transparent 70%) !important;
+}
+.orb.is-listening .orb-ring {
+  background: radial-gradient(circle, rgb(255 69 58 / 0.35), transparent 70%) !important;
 }

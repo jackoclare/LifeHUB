@@ -2062,7 +2062,7 @@ h3,
 
 /* Page change: quick rise out of a blur */
 .page-enter {
-  animation: page-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: page-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; /* backwards, not both: a kept transform/filter would trap pop-ups (fixed elements) inside the page */
 }
 @keyframes page-in {
   from { opacity: 0; transform: translateY(10px) scale(0.995); filter: blur(6px); }

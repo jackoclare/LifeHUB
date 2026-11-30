@@ -67,15 +67,38 @@ function Ring({ pct, color, children }: { pct: number; color: string; children: 
 }
 
 export function ActivitySummary() {
-  const [d, setD] = useState<{ steps: number; goal: number; km: number; kcal: number } | null>(null);
+  const [d, setD] = useState<{ steps: number; goal: number; km: number; kcal: number; last: string | null } | null>(null);
   useEffect(() => {
     const sb = createClient();
-    Promise.all([sb.from("health_daily").select("steps,distance_km,active_kcal").eq("day", ukDate()).maybeSingle(), sb.from("nutrition_goals").select("steps").maybeSingle()]).then(([h, g]) =>
-      setD({ steps: Number(h.data?.steps ?? 0), km: Number(h.data?.distance_km ?? 0), kcal: Number(h.data?.active_kcal ?? 0), goal: Number(g.data?.steps ?? 10000) }),
+    Promise.all([
+      sb.from("health_daily").select("steps,distance_km,active_kcal").eq("day", ukDate()).maybeSingle(),
+      sb.from("nutrition_goals").select("steps").maybeSingle(),
+      sb.from("health_daily").select("day").order("day", { ascending: false }).limit(1).maybeSingle(),
+    ]).then(([h, g, l]) =>
+      setD({ steps: Number(h.data?.steps ?? 0), km: Number(h.data?.distance_km ?? 0), kcal: Number(h.data?.active_kcal ?? 0), goal: Number(g.data?.steps ?? 10000), last: (l.data?.day as string | undefined) ?? null }),
     );
   }, []);
   if (!d) return <Skeleton />;
-  if (!d.steps && !d.kcal) return <p className="text-sm text-muted">No activity synced today yet. Set up the Apple Health shortcut on the Health page.</p>;
+  if (!d.steps && !d.kcal)
+    return (
+      <div className="text-sm">
+        <p className="font-semibold">{d.last ? "Steps stopped syncing" : "Steps aren't linked yet"}</p>
+        <p className="mt-0.5 text-muted">
+          {d.last ? `Last update from your iPhone: ${new Date(d.last + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })}. ` : ""}
+          Your iPhone needs a quick Shortcut to send steps here — about 3 minutes, once.
+        </p>
+        <button
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            window.location.href = "/health?setup=1";
+          }}
+          className="mt-2.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-bold text-white"
+        >
+          Fix it — show me how
+        </button>
+      </div>
+    );
   return (
     <div className="flex items-center gap-4">
       <Ring pct={d.steps / d.goal} color="var(--c-health)">{Math.round((d.steps / d.goal) * 100)}%</Ring>

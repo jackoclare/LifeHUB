@@ -70,6 +70,10 @@ export function HealthView() {
   const [adding, setAdding] = useState<Meal | null>(null);
   const [showSetup, setShowSetup] = useState(false);
   const [editGoals, setEditGoals] = useState(false);
+  // Home's Steps card links here with ?setup=1 to open the Apple Health setup straight away
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("setup") === "1") setShowSetup(true);
+  }, []);
 
   const load = useCallback(async () => {
     if (!user) return;
@@ -588,25 +592,30 @@ function ShortcutSetup({ open, onClose }: { open: boolean; onClose: () => void }
             <Copy size={15} /> Copy watch link
           </button>
         </div>
-        <ol className="list-decimal space-y-2 pl-5">
+        <ol className="list-decimal space-y-2.5 pl-5">
           <li>
-            Open the <strong>Shortcuts</strong> app → <strong>+</strong> → name it <strong>LifeHub Health</strong>.
+            Tap <strong>Copy link</strong> above.
           </li>
           <li>
-            Add <strong>Find Health Samples</strong> → Type <strong>Steps</strong>, Start Date <strong>is today</strong>. Then add <strong>Calculate Statistics</strong> → <strong>Sum</strong>.
+            Open the <strong>Shortcuts</strong> app → <strong>+</strong> (top right) → name it <strong>LifeHub Steps</strong>.
           </li>
           <li>
-            Do the same for <strong>Active Energy</strong> (Sum) and <strong>Walking + Running Distance</strong> (Sum).
+            Search for and add <strong>Find Health Samples</strong>. Set Type to <strong>Steps</strong> and Start Date to <strong>is today</strong>.
           </li>
           <li>
-            Add <strong>Get Contents of URL</strong> → paste your link → Method <strong>POST</strong> → Request Body <strong>JSON</strong> → add fields <code>steps</code>,{" "}
-            <code>activeEnergy</code>, <code>distance</code> and pick each Statistics result. (If your distance is in miles, add a text field <code>distanceUnit</code> = <code>mi</code>.)
+            Add <strong>Calculate Statistics</strong> → set it to <strong>Sum</strong>.
           </li>
           <li>
-            Tap ▶︎ to test — it should say <code>ok: true</code>. Then in <strong>Automation</strong> → <strong>+</strong> → <strong>Time of Day</strong> → every hour (or 9pm daily) →{" "}
-            <strong>Run Immediately</strong> → choose this Shortcut.
+            Add <strong>Get Contents of URL</strong> → paste your link → tap the arrow → Method <strong>POST</strong> → Request Body <strong>JSON</strong> → <strong>Add new field</strong> → Number → key <code>steps</code>, value = <strong>Statistics</strong>.
+          </li>
+          <li>
+            Tap ▶︎ at the bottom. Allow Health access when asked. You should see <code>ok: true</code> — your steps will show on Home.
+          </li>
+          <li>
+            <strong>Make it run by itself:</strong> Shortcuts → <strong>Automation</strong> tab → <strong>+</strong> → <strong>App</strong> → pick apps you open loads (WhatsApp, Instagram…) → <strong>Is Opened</strong> → <strong>Run Immediately</strong> → choose <strong>LifeHub Steps</strong>. Add a second one: <strong>Time of Day</strong> → 9pm daily → same Shortcut.
           </li>
         </ol>
+        <p className="text-xs text-muted">Optional extras: repeat steps 3–4 for <strong>Active Energy</strong> and <strong>Walking + Running Distance</strong> and add fields <code>activeEnergy</code> and <code>distance</code> (add <code>distanceUnit</code> = <code>mi</code> if your phone uses miles).</p>
         <p className="text-xs text-faint">Only today&apos;s totals are sent. You can delete the link&apos;s data any time by asking me, or make a new link if it ever leaks.</p>
       </div>
     </Sheet>
